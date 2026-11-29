@@ -688,7 +688,7 @@ helpOverlay.innerHTML = `
       <li> <strong>left click anywhere</strong> - pull back to the full 3D room</li>
       <li> <strong>click + drag</strong> - rotate the camera around the room</li>
       <li> <strong>scroll</strong> - zoom in and out</li>
-      <li> <strong>click an object</strong> - focus in on it (hover BMO or the whiteboard to zoom straight in)</li>
+      <li> <strong>click an object</strong> - focus in on it (hover BMO, the whiteboard or the bed to zoom straight in)</li>
       
       <center> <li> -- examples -- </li></center>
       <li> <strong>BMO (the little robot) </strong> - hover in to his screen and use the site on it</li>
@@ -1096,6 +1096,8 @@ function setDayNight(toDay) {
   clickSound.play();
   if (toDay === isDayMode) return;
   isDayMode = toDay;
+  // If the bed's message is showing, swap it to match the new time of day.
+  if (hoverFocusActive && hoverFocusSubject === 'bed') tipBar.innerText = bedTipText();
 
   if (whiteboardShadow) {
     whiteboardShadow.traverse((child) => {
@@ -1268,18 +1270,37 @@ const defaultControlsTarget = new THREE.Vector3();
 // away eases it back to the room view.
 let userIsInteracting = false;
 let hoverFocusActive = false;         // camera is in a hover-driven focus
-let hoverFocusSubject = null;        // which subject owns it ('bmo' | 'whiteboard')
+let hoverFocusSubject = null;        // which subject owns it ('bmo' | 'whiteboard' | 'bed')
 // Hovering away no longer pulls the camera back — a left click anywhere is the
 // way out. But after returning to the room view the cursor is often still
 // parked on the thing we just left, so hover-in is latched off until the
 // pointer is seen somewhere that isn't a focus subject.
 let hoverRearmNeeded = false;
+// Where the cursor was when the latch was set. Moving this far (in px) counts
+// as "the user moved since pulling out", even if it happened mid-flight.
+const HOVER_REARM_MOVE_PX = 30;
+const hoverRearmFrom = { x: 0, y: 0 };
+// Set when a hover test had to be skipped (camera flying, dragging, video...).
+// The render loop re-runs it as soon as nothing blocks it, so a hover that
+// started mid-transition still lands without having to wiggle the mouse.
+let hoverRecheckPending = false;
+
+/* Latch hover-in off until the user moves the cursor, so returning to the
+   room with the cursor parked on what you just left doesn't dive back in. */
+function armHoverRearm() {
+  hoverRearmNeeded = true;
+  hoverRearmFrom.x = pointerClient.valid ? pointerClient.x : 0;
+  hoverRearmFrom.y = pointerClient.valid ? pointerClient.y : 0;
+}
 const supportsHoverFocus = typeof window.matchMedia === 'function'
   ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
   : true;
 
 controls.addEventListener('start', () => { userIsInteracting = true; });
-controls.addEventListener('end',   () => { userIsInteracting = false; });
+controls.addEventListener('end',   () => { userIsInteracting = false; hoverRecheckPending = true; });
+// Damping keeps the camera gliding after a drag; things can slide under a
+// still cursor, so re-test hover whenever the orbit view changes.
+controls.addEventListener('change', () => { hoverRecheckPending = true; });
 
 let isEscapeAnimating = false;
 let lastEscapeTime = 0;
@@ -1488,7 +1509,34 @@ function requestBMOVideo() {
   playBMOVideo();
 }
 
+/* Clicks are detected on pointerUP, and only when the pointer barely moved.
+   Running this on pointerdown meant every drag began by re-framing the camera
+   (restoreSavedView / focusOnObject), which disabled OrbitControls on the very
+   first frame — so you could never drag to look around the room. */
+const CLICK_MOVE_TOLERANCE_PX = 6;   // more movement than this = a drag, not a click
+let pointerDownInfo = null;          // where/which button the current press started
+
+// Remember where the press started (left button only; right-drag is pan).
 window.addEventListener('pointerdown', (event) => {
+  pointerDownInfo = event.button === 0
+    ? { x: event.clientX, y: event.clientY, id: event.pointerId }
+    : null;
+});
+
+// On release, treat it as a click only if the pointer stayed (nearly) still.
+window.addEventListener('pointerup', (event) => {
+  const down = pointerDownInfo;
+  pointerDownInfo = null;
+  if (!down || down.id !== event.pointerId) return;
+  const moved = Math.hypot(event.clientX - down.x, event.clientY - down.y);
+  if (moved > CLICK_MOVE_TOLERANCE_PX) return; // it was a drag — leave it to OrbitControls
+  handleSceneClick(event);
+});
+
+// Cancelled presses (e.g. the browser took over a touch gesture) never count as clicks.
+window.addEventListener('pointercancel', () => { pointerDownInfo = null; });
+
+function handleSceneClick(event) {
   if (!appReady) return;
 
   // The desktop iframe owns every click while it's mounted. Without this,
@@ -1563,23 +1611,15 @@ window.addEventListener('pointerdown', (event) => {
     return;
   }
 
-  if (selected === mcbed) {
-    tipBar.innerText = isDayMode
-      ? 'Sorry, you can only sleep at night'
-      : 'You may not rest now, there are monsters nearby';
-    tipBar.style.opacity = '1';
-    if (tipBar.fadeTimeout) clearTimeout(tipBar.fadeTimeout);
-    tipBar.fadeTimeout = setTimeout(() => {
-      tipBar.style.opacity = '0';
-    }, 3000);
-  }
+  // Touch devices can't hover, so a tap still focuses the bed and shows its message.
+  if (selected === mcbed) showBedTip(3000);
 
   pendingVideoPlay = false;
   if (tvScreenMesh) unregisterClickable(tvScreenMesh);
   selectedObject = selected;
   outlinePass.selectedObjects = [selected];
   focusOnObject(selected);
-});
+}
 
 let pendingPointerEvent = null;
 let pointerRaycastQueued = false;
@@ -1607,6 +1647,7 @@ function hoverSubjectFor(obj) {
   if (!obj) return null;
   if (obj === bmoObject || obj === tvScreenMesh || obj.name === 'leftArm002_8') return 'bmo';
   if (whiteboardObject && obj === whiteboardObject) return 'whiteboard';
+  if (mcbed && obj === mcbed) return 'bed';
   return null;
 }
 
@@ -1737,7 +1778,35 @@ function goToBmo() {
 
 /* The whiteboard and anything else with a focus preset. BMO has his own two
    states above, so this never handles him. */
+/* The bed's message. Text depends on day/night, so it's built at show time. */
+function bedTipText() {
+  return isDayMode
+    ? 'Sorry, you can only sleep at night'
+    : 'You may not rest now, there are monsters nearby';
+}
+
+/* Show the bed tip. With autoHideMs it fades on its own (tap/click path);
+   without it, it stays up until hideBedTip() — used while the hover holds the
+   camera on the bed, so the text can't fade out mid-view or re-flash. */
+function showBedTip(autoHideMs) {
+  tipBar.innerText = bedTipText();
+  tipBar.style.opacity = '1';
+  if (tipBar.fadeTimeout) clearTimeout(tipBar.fadeTimeout);
+  tipBar.fadeTimeout = autoHideMs
+    ? setTimeout(() => { tipBar.style.opacity = '0'; }, autoHideMs)
+    : null;
+}
+
+// Fade the bed tip out (e.g. when the hover releases back to the room).
+function hideBedTip() {
+  if (tipBar.fadeTimeout) clearTimeout(tipBar.fadeTimeout);
+  tipBar.fadeTimeout = null;
+  tipBar.style.opacity = '0';
+}
+
 function enterHoverFocus(target, subject) {
+  // Bed: show its message for as long as the hover holds the view.
+  if (subject === 'bed') showBedTip();
   hoverFocusActive = true;
   isIntroView = false;
   hoverFocusSubject = subject;
@@ -1783,7 +1852,7 @@ function restoreSavedView() {
   selectedObject   = savedView.selected;
   hoverFocusSubject = savedView.subject;
   hoverFocusActive = false;
-  hoverRearmNeeded = true;
+  armHoverRearm();
   outlinePass.selectedObjects = [];
 
   if (savedView.bmo) {
@@ -1827,10 +1896,12 @@ function returnToRoomView() {
     } catch (_) {}
   }
 
+  // Leaving the bed view takes its message with it.
+  if (hoverFocusSubject === 'bed') hideBedTip();
   hoverFocusActive = false;
   hoverFocusSubject = null;
   // The cursor is probably still sitting on whatever we just left.
-  hoverRearmNeeded = true;
+  armHoverRearm();
   clearHoverExitTimer();
   viewState = VIEW_ROOM;
   isFocusedOnBMO = false;
@@ -1861,8 +1932,13 @@ function evaluateHoverFocus(hovered) {
   if (!supportsHoverFocus || !appReady) return;
   // Never fight a transition that's already running, a playing video, the
   // help panel, or an active drag.
-  if (isVideoPlaying || pendingVideoPlay || helpOpen || userIsInteracting) return;
-  if (isEscapeAnimating || isFocusingObject) return;
+  if (isVideoPlaying || pendingVideoPlay || helpOpen || userIsInteracting ||
+      isEscapeAnimating || isFocusingObject) {
+    // Blocked for now — not ignored. The render loop retries once it clears.
+    hoverRecheckPending = true;
+    return;
+  }
+  hoverRecheckPending = false;
 
   if (hovered === undefined) hovered = pickAtPointer();
   const onBmo = hoverSubjectFor(hovered) === 'bmo';
@@ -1930,6 +2006,14 @@ function processPointerHover() {
   pointerClient.x = event.clientX;
   pointerClient.y = event.clientY;
   pointerClient.valid = true;
+
+  // The user has clearly moved since we pulled out: hover-in is allowed again.
+  // Checked here (not in evaluateHoverFocus) so moves made while the camera is
+  // still flying back count too.
+  if (hoverRearmNeeded &&
+      Math.hypot(pointerClient.x - hoverRearmFrom.x, pointerClient.y - hoverRearmFrom.y) > HOVER_REARM_MOVE_PX) {
+    hoverRearmNeeded = false;
+  }
 
   // Browsing the desktop: no halos, but the hover test still runs — leaving
   // BMO is how you step back out to the desk view now.
@@ -2949,6 +3033,10 @@ function animate() {
   }
 
   animateObjectFocus();
+
+  // A hover test was skipped while something was in motion: retry it now.
+  // (evaluateHoverFocus re-flags itself if it's still blocked.)
+  if (hoverRecheckPending && pointerClient.valid) evaluateHoverFocus();
 
   if (isFocusedOnBMO && !isFocusingObject && !isEscapeAnimating) {
     controls.enabled = false;
