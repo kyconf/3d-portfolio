@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/2d-website/externals.css?v=20261129">
 <!-- Co-op-only styles, loaded after the shared sheet -->
-<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261129">
+<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261129e">
 <link rel="icon" type="image/png" href="/bmoicon2.png">
 </head>
 <body>
@@ -132,7 +132,7 @@
                     <p class="stat-header">⚔ ACTIVE QUESTS</p>
                     <div class="quest-item">
                         <span class="quest-dot"></span>
-                        <span class="quest-text">BSc Specialized Honors Computer Security @ York University</span>
+                        <span class="quest-text">BSc Specialized Honours Computer Security @ York University</span>
                     </div>
                     <div class="quest-item">
                         <span class="quest-dot"></span>
@@ -161,6 +161,48 @@
 
         </div>
 
+        <!-- Table of contents: descriptive links to every tab -->
+        <nav class="pixel-box site-toc" aria-label="Table of contents">
+            <p class="stat-header">☰ TABLE OF CONTENTS</p>
+            <!-- Each entry is a box; the whole box (and its arrow) opens that tab -->
+            <ol class="toc-list">
+                <li><a href="#" class="toc-card" data-goto="whyme">
+                    <span class="toc-num">01</span>
+                    <span class="toc-text"><span class="toc-title">Why Me</span><span class="toc-desc">Six reasons to hire me, with evidence</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+                <li><a href="#" class="toc-card" data-goto="goals">
+                    <span class="toc-num">02</span>
+                    <span class="toc-text"><span class="toc-title">Goals</span><span class="toc-desc">My S.M.A.R.T. goals and progress this work term</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+                <li><a href="#" class="toc-card" data-goto="work">
+                    <span class="toc-num">03</span>
+                    <span class="toc-text"><span class="toc-title">Work Portfolio</span><span class="toc-desc">EQ Bank projects, results and certificates</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+                <li><a href="#" class="toc-card" data-goto="projects">
+                    <span class="toc-num">04</span>
+                    <span class="toc-text"><span class="toc-title">Projects</span><span class="toc-desc">YorkU Event Hub and my vulnerability assessment pipeline</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+                <li><a href="#" class="toc-card" data-goto="experience">
+                    <span class="toc-num">05</span>
+                    <span class="toc-text"><span class="toc-title">Experience</span><span class="toc-desc">IBM, EQ Bank, Paul's Academy, Kumon, education and research</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+                <li><a href="#" class="toc-card" data-goto="skills">
+                    <span class="toc-num">06</span>
+                    <span class="toc-text"><span class="toc-title">Skills</span><span class="toc-desc">Languages, tools and platforms</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+                <li><a href="#" class="toc-card" data-goto="contact">
+                    <span class="toc-num">07</span>
+                    <span class="toc-text"><span class="toc-title">Contact</span><span class="toc-desc">Email, GitHub and LinkedIn</span></span>
+                    <span class="toc-arrow" aria-hidden="true">→</span>
+                </a></li>
+            </ol>
+        </nav>
     </div>
 
 
@@ -266,6 +308,10 @@
                         <span class="goal-kind">// WORKPLACE</span>
                     </div>
                     <p class="whyme-text">Analyze my team's support tickets to find the three most common Microsoft 365 issues, identify the root cause of each, and present my manager with at least one recommended fix per issue.</p>
+                    <div class="goal-update">
+                        <span class="goal-kind goal-update-label">// PROGRESS UPDATE · NOV 2026</span>
+                        <p class="whyme-text">I found that my team relies on a lot of manual processes with little documentation. I've automated many of them with Copilot agents, like the ServiceNow incident alert in <a href="#ai-belts" class="goal-link">Work Project 02</a>, and written documentation for everything I've worked on.</p>
+                    </div>
                 </div>
             </div>
             <div class="pixel-box goal-card">
@@ -283,6 +329,10 @@
                         <span class="goal-kind">// WORKPLACE</span>
                     </div>
                     <p class="whyme-text">Write and publish three plain-language user guides for Microsoft 365 tools my team supports, collect feedback from my manager and at least five end users on each, and revise until each is rated 4/5 or higher for clarity.</p>
+                    <div class="goal-update">
+                        <span class="goal-kind goal-update-label">// PROGRESS UPDATE · NOV 2026</span>
+                        <p class="whyme-text">I write my questions down on a list and ask them all at once instead of one at a time. Before an important conversation, I think through what I'm going to say and rehearse it so it comes across clearly.</p>
+                    </div>
                 </div>
             </div>
             <div class="pixel-box goal-card">
@@ -300,6 +350,10 @@
                         <span class="goal-kind">// WORKPLACE</span>
                     </div>
                     <p class="whyme-text">Spend one hour a week exploring a Microsoft 365 feature my organization doesn't use yet (such as Copilot, Loop or Power Automate) and pitch at least one time-saving idea to my manager with a short demo.</p>
+                    <div class="goal-update">
+                        <span class="goal-kind goal-update-label">// PROGRESS UPDATE · NOV 2026</span>
+                        <p class="whyme-text">I always ask why a process works the way it does. There's a lot I don't understand yet, and I ask about it even when I'm not on the project. It's also what pushed me through all three AI belts in <a href="#ai-belts" class="goal-link">Work Project 02</a>.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -339,14 +393,22 @@
         <!-- Role and organization -->
         <div class="pixel-box bio-box work-intro">
             <div class="color-strip bg-secondary"></div>
+            <div class="work-intro-grid">
+                <div class="work-intro-text">
             <p class="bio-greeting">Modern Workplace Analyst Intern @ EQ Bank</p>
             <p class="bio-text">Co-op work term, Sep 8 to Dec 29, 2026, on the Digital Workspace team. I manage endpoints with Microsoft Intune and Autopilot, support Azure Virtual Desktop, work with the Cyber Defense Centre on endpoint security, and help plan and roll out changes across the Microsoft 365 environment.</p>
+                </div>
+                <!-- Photo: my first week, on EQ Bank's fall intern welcome screen -->
+                <figure class="work-intro-photo">
+                    <img src="/work-portfolio-images/WorkingAtEQBank.JPG" alt="Kyle at EQ Bank, pointing to his name on the 2026 Fall Interns welcome screen" loading="lazy">
+                </figure>
+            </div>
         </div>
 
-        <!-- Work sample 01 -->
+        <!-- Work project 01 -->
         <div class="pixel-box work-card">
             <div class="color-strip bg-primary"></div>
-            <p class="whyme-num">WORK SAMPLE 01</p>
+            <p class="whyme-num">WORK PROJECT 01</p>
             <h3 class="whyme-title">Enabling Microsoft 365 Brand Kits (Tenant-Wide Change)</h3>
             <div class="work-block">
                 <span class="goal-kind">// HOW IT WORKS</span>
@@ -380,10 +442,10 @@
             </div>
         </div>
 
-        <!-- Work sample 02 -->
+        <!-- Work project 02 -->
         <div class="pixel-box work-card" id="ai-belts">
             <div class="color-strip bg-accent"></div>
-            <p class="whyme-num">WORK SAMPLE 02</p>
+            <p class="whyme-num">WORK PROJECT 02</p>
             <h3 class="whyme-title">EQ Bank AI Centre of Enablement: White → Blue → Black Belt</h3>
             <!-- Artifact: the three certificates. Click a thumbnail to view it full size. -->
             <div class="cert-row">
@@ -435,6 +497,79 @@
         <div class="sec"> 
         <h2 class="section-title"><span class="animarrow">> </span>  PROJECTS</h2>
         </div>
+        <!-- FEATURED PROJECTS (co-op): role, artifact, competency tags.
+             Hidden while a project detail view from the grid is open. -->
+        <div id="featured-projects">
+            <div class="pixel-box work-card">
+                <div class="color-strip bg-primary"></div>
+                <p class="whyme-num">FEATURED PROJECT 01 · COURSE PROJECT · SEP 2025</p>
+                <h3 class="whyme-title">YorkU Event Hub: Campus Event Platform</h3>
+                <div class="work-block">
+                    <span class="goal-kind">// WHAT IT IS</span>
+                    <p class="whyme-text">A centralized platform that gives York students real-time access to campus and club events. A Python scraper and Discord bot pull events from 50+ club channels into PostgreSQL in under 30 seconds, and a React and FastAPI app on Supabase shows them in one place.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// MY ROLE</span>
+                    <p class="whyme-text">Team lead of a six-person Agile team. I ran our sprints in Jira, led stand-ups, and presented demos to stakeholders, while also working full-stack on the app.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// RESULT</span>
+                    <p class="whyme-text">We delivered the platform on schedule, with event data from 50+ club channels collected automatically.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// WHAT I LEARNED</span>
+                    <!-- TODO(Kyle): check this is in your words -->
+                    <p class="whyme-text">Leading a team is mostly about keeping everyone unblocked and on the same page. Short stand-ups and a clear sprint board did more for our schedule than any single feature, and that same habit of planning and communicating early is what I now use at EQ Bank.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// ARTIFACT</span>
+                    <p class="whyme-text"><a href="https://github.com/kyconf/project-yuevents" target="_blank" rel="noopener noreferrer" class="goal-link">View the source code on GitHub ↗</a></p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// COMPETENCIES</span>
+                    <ul class="competency-list">
+                        <li><span class="tag">individual &amp; teamwork</span> I led a six-person team, running stand-ups and keeping everyone's work aligned while still contributing code myself.</li>
+                        <li><span class="tag">economics &amp; project management</span> I planned and tracked our work in Jira sprints so the project shipped on schedule.</li>
+                        <li><span class="tag">use of engineering tools</span> We built it with React, FastAPI, Supabase (PostgreSQL) and Git, plus a Python scraper to automate data collection.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pixel-box work-card">
+                <div class="color-strip bg-destructive"></div>
+                <p class="whyme-num">FEATURED PROJECT 02 · PERSONAL PROJECT · MAY 2026</p>
+                <h3 class="whyme-title">Automated Vulnerability Assessment &amp; Penetration Testing</h3>
+                <div class="work-block">
+                    <span class="goal-kind">// WHAT IT IS</span>
+                    <p class="whyme-text">A pipeline that scans my own Windows and Linux homelab with Nmap's Vulners engine, looks up every CVE it finds in the NVD and CIRCL databases for CVSS scores and fixes, then runs the matching Metasploit modules to check which vulnerabilities can actually be exploited.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// MY ROLE</span>
+                    <p class="whyme-text">Solo project. I designed and built the whole pipeline in Python: the scanning, the CVE lookups, the Metasploit automation and the PDF report generator.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// RESULT</span>
+                    <p class="whyme-text">Every host in the lab is risk-ranked automatically, confirmed risks are separated from false positives, and each run produces a PDF report with a risk summary, the top 5 critical CVEs and how to fix them.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// WHAT I LEARNED</span>
+                    <!-- TODO(Kyle): check this is in your words -->
+                    <p class="whyme-text">A scanner's list of CVEs isn't the answer on its own. Many findings turned out to be false positives, so testing each one before reporting it mattered more than the scan itself. I also learned that a security report is only useful if the person reading it, technical or not, knows what to fix first.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// ARTIFACT</span>
+                    <p class="whyme-text"><a href="https://github.com/kyconf/cve-risk-report" target="_blank" rel="noopener noreferrer" class="goal-link">View the source code on GitHub ↗</a></p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// COMPETENCIES</span>
+                    <ul class="competency-list">
+                        <li><span class="tag">investigation</span> I gathered scan data, checked it against public vulnerability databases, and tested each finding to confirm whether it was real.</li>
+                        <li><span class="tag">problem analysis</span> Ranking hosts by CVSS score and exploitability turned a long list of raw findings into a clear order of what to fix first.</li>
+                        <li><span class="tag">communication skills</span> The auto-generated PDF reports explain the risk and the fixes in a way both technical and non-technical readers can act on.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="stat-header featured-more">// MORE PROJECTS</p>
+        </div>
         <div id="projects-grid" class="grid-container">
             </div>
     </div>
@@ -443,42 +578,159 @@
         <h2 class="section-title"><span class="animarrow">> </span> EXPERIENCE</h2>
 
         <div class="exp-timeline">
+            <!-- Incoming: amber node + INCOMING chip -->
             <div class="exp-item">
                 <div class="exp-node">
                     <span class="exp-node-dot exp-node-dot--upcoming"></span>
                 </div>
                 <div class="pixel-box exp-card exp-card--upcoming">
-                    <div class="color-strip bg-secondary"></div>
+                    <div class="color-strip bg-accent"></div>
                     <div class="exp-card-top">
                         <div class="exp-heading">
-                            <p class="exp-role">Modern Workplace Analyst, Intern</p>
-                            <p class="exp-company">EQ Bank</p>
+                            <p class="exp-role">Microsoft 365 Copilot Consultant, Intern</p>
+                            <p class="exp-company">IBM Consulting</p>
                         </div>
-                        <span class="exp-status exp-status--upcoming">// PRESENT</span>
+                        <span class="exp-status exp-status--upcoming">// INCOMING</span>
                     </div>
                     <div class="exp-meta">
-                        <span class="exp-meta-item"><span class="exp-meta-v">Sep 2026</span></span>
-                        <span class="exp-meta-item"><span class="exp-meta-k">LOC</span><span class="exp-meta-v">Toronto, CA</span></span>
+                        <span class="exp-meta-item"><span class="exp-meta-v">Jan 2027 – Apr 2027</span></span>
                     </div>
                     <ul class="exp-desc">
-                        <li>Deploy, configure, and manage physical and virtual endpoints — laptops, mobile, and Azure Virtual Desktop — using Microsoft Intune and Autopilot.</li>
-                        <li>Support Nerdio workspace management and auto-scaling to optimize resource utilization across the Digital Workspace environment.</li>
-                        <li>Partner with the Cyber Defense Centre to configure endpoint security policies and maintain compliance in co-managed Windows 11 environments.</li>
-                        <li>Assist with patching, vulnerability remediation, and Group Policy / Intune policy troubleshooting to reduce incidents from planned changes.</li>
-                        <li>Automate routine IT workflows with PowerShell and ITSM tooling to streamline service delivery and endpoint support.</li>
+                        <li>Will build multistep Copilot Studio agentic workflows for departments and clients, and present demos and workshops to stakeholders.</li>
+                        <li>Will prototype and ground AI solutions in Microsoft Foundry, turning client business requirements into declarative and custom agents.</li>
+                        <li>Will extend Microsoft 365 Copilot with Graph connectors and plugins, automate with Power Automate and Dataverse, and secure integrations with Azure Key Vault.</li>
                     </ul>
                     <div class="tag-container">
-                        <span class="tag">microsoft intune</span>
-                        <span class="tag">azure virtual desktop</span>
-                        <span class="tag">endpoint security</span>
-                        <span class="tag">powershell</span>
+                        <span class="tag">copilot studio</span>
+                        <span class="tag">microsoft foundry</span>
+                        <span class="tag">power automate</span>
+                        <span class="tag">azure key vault</span>
                     </div>
                 </div>
             </div>
 
-            <div class="exp-future">
-                <span class="exp-future-dot"></span>
-                <span class="exp-future-label">// more entries loading...</span>
+            <!-- Current role: green node + PRESENT chip -->
+            <div class="exp-item">
+                <div class="exp-node">
+                    <span class="exp-node-dot"></span>
+                </div>
+                <div class="pixel-box exp-card">
+                    <div class="color-strip bg-secondary"></div>
+                    <div class="exp-card-top">
+                        <div class="exp-heading">
+                            <p class="exp-role">Modern Workplace Analyst, Intern</p>
+                            <p class="exp-company">EQ Bank (Equitable Bank)</p>
+                        </div>
+                        <span class="exp-status exp-status--present">// PRESENT</span>
+                    </div>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item"><span class="exp-meta-v">Sep 2026 – Dec 2026</span></span>
+                        <span class="exp-meta-item"><span class="exp-meta-k">LOC</span><span class="exp-meta-v">Toronto, CA</span></span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Present proofs of concept and work across Infrastructure &amp; Operations, partnering with CloudOps and DevOps to take applications through deployment, testing and the full lifecycle.</li>
+                        <li>Manage Azure Virtual Desktop golden image patching and deployment, supporting the move from persistent to pooled AVDs through Nerdio and Azure.</li>
+                        <li>Secure a co-managed Windows 11 fleet with Intune compliance, Entra ID conditional access and Defender, and deploy applications through Intune.</li>
+                        <li>Cut misfiled tickets and manual triage company-wide by building a ServiceNow agent orchestrated through Power Automate and Copilot Studio.</li>
+                    </ul>
+                    <div class="tag-container">
+                        <span class="tag">microsoft intune</span>
+                        <span class="tag">azure virtual desktop</span>
+                        <span class="tag">entra id</span>
+                        <span class="tag">copilot studio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past role: grey node + COMPLETED chip -->
+            <div class="exp-item">
+                <div class="exp-node">
+                    <span class="exp-node-dot exp-node-dot--past"></span>
+                </div>
+                <div class="pixel-box exp-card">
+                    <div class="color-strip bg-purple"></div>
+                    <div class="exp-card-top">
+                        <div class="exp-heading">
+                            <p class="exp-role">AI Automation Developer</p>
+                            <p class="exp-company">Paul's Academy</p>
+                        </div>
+                        <span class="exp-status exp-status--past">// COMPLETED</span>
+                    </div>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item"><span class="exp-meta-v">Dec 2024 – Mar 2025</span></span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Cut a 3-hour workflow by 97% (to under 5 minutes) with a RAG pipeline built on OpenAI that writes results through the Google Drive and Sheets APIs.</li>
+                        <li>Reached 99.1% accuracy across 1,000+ records by fine-tuning FLAN-T5 with rule-based fallbacks and held-out test validation.</li>
+                        <li>Removed standing user credentials from automated jobs using Google Cloud service accounts with least-privilege IAM.</li>
+                        <li>Documented configuration standards and troubleshooting steps so the system could be handed off and run without me.</li>
+                    </ul>
+                    <div class="tag-container">
+                        <span class="tag">openai / rag</span>
+                        <span class="tag">flan-t5</span>
+                        <span class="tag">google cloud iam</span>
+                        <span class="tag">python</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past role: grey node + COMPLETED chip -->
+            <div class="exp-item">
+                <div class="exp-node">
+                    <span class="exp-node-dot exp-node-dot--past"></span>
+                </div>
+                <div class="pixel-box exp-card">
+                    <div class="color-strip bg-blue"></div>
+                    <div class="exp-card-top">
+                        <div class="exp-heading">
+                            <p class="exp-role">Teaching Assistant (Permanent Part-time)</p>
+                            <p class="exp-company">Kumon North America, Inc.</p>
+                        </div>
+                        <span class="exp-status exp-status--past">// COMPLETED</span>
+                    </div>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item"><span class="exp-meta-v">Jul 2024 – Jun 2026</span></span>
+                        <span class="exp-meta-item"><span class="exp-meta-k">LOC</span><span class="exp-meta-v">Ontario, CA</span></span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Instructed and mentored 30+ students (ages 8–18) in foundational and advanced mathematics and reading comprehension.</li>
+                        <li>Designed individualized study plans by assessing learning speed and diagnosing knowledge gaps.</li>
+                        <li>Collaborated with a multidisciplinary team to align teaching strategies and keep instruction consistent.</li>
+                        <li>Communicated student progress to parents, setting actionable learning goals and consistent home study.</li>
+                    </ul>
+                    <div class="tag-container">
+                        <span class="tag">mentoring</span>
+                        <span class="tag">communication</span>
+                        <span class="tag">teamwork</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="exp-divider">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// EDUCATION</span>
+            <span class="exp-divider-line"></span>
+        </div>
+        <div class="edu-grid">
+            <div class="pixel-box edu-card">
+                <div class="color-strip bg-primary"></div>
+                <p class="exp-role">BSc Specialized Honours, Computer Security</p>
+                <p class="exp-company">York University · Lassonde School of Engineering · Toronto, CA</p>
+                <p class="whyme-text">Expected graduation: June 2028. Co-op stream.</p>
+            </div>
+            <div class="pixel-box edu-card">
+                <div class="color-strip bg-secondary"></div>
+                <p class="exp-role">High School Diploma</p>
+                <p class="exp-company">De La Salle Santiago Zobel School · Philippines</p>
+                <p class="whyme-text">Where I co-authored my published research paper on amalgamate plywood. I moved to Canada in 2023 to study at York.</p>
+            </div>
+            <div class="pixel-box edu-card">
+                <div class="color-strip bg-accent"></div>
+                <p class="exp-role">Certifications &amp; Training</p>
+                <p class="exp-company">CompTIA Security+ · Microsoft Azure Fundamentals (AZ-900)</p>
+                <p class="whyme-text">EQ Bank AI Centre of Enablement: White, Blue and Black Belt (2026).</p>
             </div>
         </div>
 
@@ -579,7 +831,8 @@
   </div>
   <div class="footer-line"></div>
 
-  <p>© 2026 Kyle Fernandez</p>
+  <p>© 2026 Kyle Fernandez · <a href="mailto:kyconf@gmail.com" class="footer-email">kyconf@gmail.com</a></p>
+  <p class="footer-updated">Last updated: November 29, 2026</p>
 
   <div class="social-links">
     <a href="https://github.com/kyconf" target="_blank" rel="noopener noreferrer">
@@ -664,6 +917,37 @@
 })();
 </script>
 
+<script>
+// Featured projects follow the grid: hidden while a project's detail view is open
+(function () {
+    var grid = document.getElementById('projects-grid');
+    var featured = document.getElementById('featured-projects');
+    if (!grid || !featured) return;
+    new MutationObserver(function () {
+        featured.style.display = grid.style.display === 'none' ? 'none' : '';
+    }).observe(grid, { attributes: true, attributeFilter: ['style'] });
+})();
+</script>
+<script>
+// [data-goto] links (table of contents) open that tab like a nav click
+document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector('.nav-item[data-target="' + a.dataset.goto + '"]').click();
+    });
+});
+// In-page .goal-link anchors (href="#ai-belts") jump to the WORK tab, then scroll to that card.
+// Only links starting with "#": external ones (GitHub) must open normally.
+document.querySelectorAll('a.goal-link[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector('.nav-item[data-target="work"]').click();
+        setTimeout(function () {
+            document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    });
+});
+</script>
 <script>
 // Certificates: thumbnail -> full-size lightbox; About quest -> WORK tab
 (function () {
