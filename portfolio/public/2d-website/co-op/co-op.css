@@ -6,9 +6,9 @@
    and classes (pixel-box, color-strip, tag, bio-box, exp-status).
    ========================================================= */
 
-/* --- Nav: 7 tabs instead of 5, so tighten the side padding --- */
+/* --- Nav: 8 tabs instead of 5, so tighten the side padding --- */
 .nav-item {
-    padding: 15px 28px;
+    padding: 15px 22px;
 }
 
 /* --- WHY ME --- */
@@ -212,4 +212,200 @@
    sideways scroll. Clip them to their container. --- */
 .stars {
     overflow: hidden;
+}
+
+/* --- WORK PORTFOLIO --- */
+
+/* Role intro: sits on its own like the Why Me / Goals intros */
+.work-intro {
+    flex: none;
+    margin-bottom: 24px;
+}
+.work-intro .bio-text {
+    margin-bottom: 0;
+}
+
+/* One work sample per full-width card, stacked */
+.work-card {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 24px;
+}
+
+/* What I did / Result / What I learned / Competencies, divided like goal items */
+.work-block {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--gray);
+}
+.work-block .goal-kind {
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Competency tag + the caption explaining why */
+.competency-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.competency-list li {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #ccc;
+}
+.competency-list .tag {
+    margin-right: 8px;
+}
+
+/* Placeholder text still waiting on real content — stands out so it can't ship by accident */
+.work-todo {
+    color: var(--amber);
+    font-style: italic;
+}
+
+/* Brand kits screenshot inside a work sample */
+.work-figure {
+    margin: 14px 0 0;
+    max-width: 360px;
+}
+.work-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--gray);
+}
+.work-figure figcaption {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    color: #888;
+    margin-top: 6px;
+}
+
+/* --- ABOUT: intro video --- */
+
+/* Second button under RESUME: same look, outlined so RESUME stays the primary */
+.intro-video-btn {
+    margin-top: 10px;
+    width: 100%;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* Modal reuses .confirm-overlay's backdrop; just widen the box for video */
+.video-box {
+    position: relative;
+    width: min(900px, 92vw);
+    padding: 20px;
+}
+.video-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.video-head .confirm-title {
+    margin: 0;
+}
+.video-close {
+    background: none;
+    border: none;
+    color: var(--green);
+    font-family: 'Silkscreen', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 4px;
+}
+.video-close:hover,
+.video-close:focus-visible {
+    color: var(--amber);
+}
+.intro-video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+}
+
+/* Example line under a result: a little space above it */
+.work-example {
+    margin-top: 10px;
+}
+
+/* --- AI belt certificates --- */
+
+/* Three thumbnails side by side; stack on phones */
+.cert-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+}
+@media (max-width: 600px) {
+    .cert-row { grid-template-columns: 1fr; }
+}
+/* Each thumbnail is a button so it works with the keyboard too */
+.cert-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: 2px solid var(--gray);
+    cursor: zoom-in;
+    transition: border-color 0.15s, transform 0.15s;
+}
+.cert-thumb:hover,
+.cert-thumb:focus-visible {
+    border-color: var(--green);
+    transform: translateY(-2px);
+}
+.cert-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.cert-label {
+    font-family: 'Silkscreen', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--green);
+    padding: 0 0 8px;
+    text-align: center;
+}
+/* Full-size certificate in the lightbox */
+.cert-full {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+/* What each belt covered */
+.belt-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #ccc;
+}
+.belt-list strong {
+    color: var(--green);
+    font-weight: normal;
+}
+
+/* About page: completed quest that links to the certificates */
+.quest-link {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+.quest-link:hover {
+    color: var(--green);
 }

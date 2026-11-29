@@ -38,11 +38,37 @@
 
 
 
+<!-- Co-op preview video modal (About page button) -->
+<div class="confirm-overlay video-overlay" id="introVideoModal" hidden>
+  <div class="pixel-box video-box" role="dialog" aria-modal="true" aria-labelledby="introVideoTitle">
+    <div class="color-strip bg-primary"></div>
+    <div class="video-head">
+      <h3 class="confirm-title" id="introVideoTitle">// ABOUT ME, IN 30 SECONDS</h3>
+      <button type="button" class="video-close" id="introVideoClose" aria-label="Close video">[ X ]</button>
+    </div>
+    <!-- preload="none": the file only downloads once someone opens it -->
+    <video id="introVideo" class="intro-video" controls playsinline preload="none"
+           poster="/work-portfolio-images/co-op-preview-poster.jpg">
+      <source src="/work-portfolio-images/co-op-preview.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+<!-- Certificate lightbox -->
+<div class="confirm-overlay video-overlay" id="certModal" hidden>
+  <div class="pixel-box video-box" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="video-head">
+      <h3 class="confirm-title" id="certModalTitle">// CERTIFICATE</h3>
+      <button type="button" class="video-close" id="certModalClose" aria-label="Close certificate">[ X ]</button>
+    </div>
+    <img id="certModalImg" class="cert-full" src="" alt="">
+  </div>
+</div>
 <div class="nav-container">
     <nav class="nav-bar">
         <a class="nav-item active" data-target="about">ABOUT</a>
         <a class="nav-item" data-target="whyme">WHY ME</a>
         <a class="nav-item" data-target="goals">GOALS</a>
+        <a class="nav-item" data-target="work">WORK</a>
         <a class="nav-item" data-target="projects">PROJECTS</a>
         <a class="nav-item" data-target="experience">EXPERIENCE</a>
         <a class="nav-item" data-target="skills">SKILLS</a>
@@ -79,12 +105,14 @@
                     <div class="profile-stat"><span class="stat-k">GRAD</span><span class="stat-v">June 2028</span></div>
                 </div>
                 <a href="/RESUME.pdf" download class="resume-btn"> RESUME</a>
+                <!-- Opens the co-op preview video in a modal -->
+                <button type="button" class="resume-btn intro-video-btn" id="introVideoBtn" aria-haspopup="dialog">▶ WATCH MY INTRO</button>
             </div>
 
             <div class="about-right">
                 <div class="pixel-box bio-box">
                     <p class="bio-greeting">Hey! I'm Kyle</p>
-                    <p class="bio-text">A full stack developer who likes to dabble in a lot of things cool. Engineering, 3D modeling, games, cybersecurity — if it's interesting, I'm probably exploring it. Ask me anything, from anything to why I do what I do!</p>
+                    <p class="bio-text">A full stack developer who likes to dabble in a lot of cool things. Engineering, 3D modeling, games, cybersecurity — if it's interesting, I'm probably exploring it. Ask me anything, from anything to why I do what I do!</p>
                     <br>
                     
                     <p><i>"When you're curious, you find plenty of interesting things to do." -Walt Disney</i></p>
@@ -123,6 +151,10 @@
                     <div class="quest-item quest-item--done">
                         <span class="quest-dot"></span>
                         <span class="quest-text">Microsoft Azure Fundamentals (AZ-900) Certification</span>
+                    </div>
+                    <div class="quest-item quest-item--done">
+                        <span class="quest-dot"></span>
+                        <a href="#ai-belts" class="quest-text quest-link" id="beltsQuestLink">EQ Bank AI White, Blue &amp; Black Belt Certificates ↗</a>
                     </div>
                 </div>
             </div>
@@ -296,6 +328,107 @@
                 </li>
             </ol>
         </div>
+    </div>
+
+    <!-- WORK PORTFOLIO (co-op only) — Section 2.
+         No client names, ticket numbers, internal data or code; every sample
+         needs supervisor approval before it goes live. -->
+    <div id="work" class="page-section" style="display: none;">
+        <h2 class="section-title"><span class="animarrow">> </span> WORK PORTFOLIO</h2>
+
+        <!-- Role and organization -->
+        <div class="pixel-box bio-box work-intro">
+            <div class="color-strip bg-secondary"></div>
+            <p class="bio-greeting">Modern Workplace Analyst Intern @ EQ Bank</p>
+            <p class="bio-text">Co-op work term, Sep 8 to Dec 29, 2026, on the Digital Workspace team. I manage endpoints with Microsoft Intune and Autopilot, support Azure Virtual Desktop, work with the Cyber Defense Centre on endpoint security, and help plan and roll out changes across the Microsoft 365 environment.</p>
+        </div>
+
+        <!-- Work sample 01 -->
+        <div class="pixel-box work-card">
+            <div class="color-strip bg-primary"></div>
+            <p class="whyme-num">WORK SAMPLE 01</p>
+            <h3 class="whyme-title">Enabling Microsoft 365 Brand Kits (Tenant-Wide Change)</h3>
+            <div class="work-block">
+                <span class="goal-kind">// HOW IT WORKS</span>
+                <p class="whyme-text">Brand kits keep an organization's official logos, colours and fonts in one place inside Microsoft 365 Copilot, so Copilot applies them automatically when someone generates a presentation or visual.</p>
+                <!-- Artifact: cropped so no internal agents or tooling show -->
+                <figure class="work-figure">
+                    <img src="/work-portfolio-images/brand-kits-cropped.png" alt="The Manage brand kits page in Microsoft 365 Copilot, showing a brand kit with its logo and colour palette" loading="lazy">
+                    <figcaption>The brand kits page in Microsoft 365 Copilot</figcaption>
+                </figure>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// WHAT I DID</span>
+                <p class="whyme-text">I took Microsoft's brand kits feature from start to finish. I checked how it worked, brought the right teams together, and moved it through our ITIL v4 change process. That meant a change request with a risk and impact assessment, an implementation and rollback plan, and sign-off from every approver before it was turned on for the whole organization.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// RESULT</span>
+                <p class="whyme-text">The whole company can now use EQ Bank's official marketing images and branding when generating PowerPoint presentations with Copilot, instead of hunting down logos and building the visuals by hand.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// WHAT I LEARNED</span>
+                <p class="whyme-text">In a regulated bank, a change that touches every user is as much about communication and paper trail as it is about the technical switch. I learned why every large change needs documented approvals and a rollback plan, and how much faster things move when everyone affected is lined up before the change window instead of after.</p>
+            </div>
+            <!-- Competency tags: 1-3 of the 12 Lassonde competencies, each with a caption saying why. -->
+            <div class="work-block">
+                <span class="goal-kind">// COMPETENCIES</span>
+                <ul class="competency-list">
+                    <li><span class="tag">economics &amp; project management</span> I carried the change through its whole lifecycle: scheduling it, assessing its risk, writing a rollback plan and getting every approval on record before go-live.</li>
+                    <li><span class="tag">communication skills</span> Getting several teams and approvers aligned on one change meant explaining the same feature in technical terms to IT and in plain terms to everyone else.</li>
+                    <li><span class="tag">professionalism</span> Following ITIL v4 change control showed me why a change that touches every user needs a documented trail of who approved what, and why.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Work sample 02 -->
+        <div class="pixel-box work-card" id="ai-belts">
+            <div class="color-strip bg-accent"></div>
+            <p class="whyme-num">WORK SAMPLE 02</p>
+            <h3 class="whyme-title">EQ Bank AI Centre of Enablement: White → Blue → Black Belt</h3>
+            <!-- Artifact: the three certificates. Click a thumbnail to view it full size. -->
+            <div class="cert-row">
+                <button type="button" class="cert-thumb" data-full="/work-portfolio-images/WhiteBeltCert.png" data-caption="White Belt: EQ Bank AI Centre of Enablement">
+                    <img src="/work-portfolio-images/WhiteBeltCert.png" alt="EQ Bank AI Centre of Enablement White Belt certificate" loading="lazy">
+                    <span class="cert-label">WHITE BELT</span>
+                </button>
+                <button type="button" class="cert-thumb" data-full="/work-portfolio-images/BlueBeltCert.png" data-caption="Blue Belt: EQ Bank AI Centre of Enablement (Copilot Studio)">
+                    <img src="/work-portfolio-images/BlueBeltCert.png" alt="EQ Bank AI Centre of Enablement Copilot Studio Blue Belt certificate" loading="lazy">
+                    <span class="cert-label">BLUE BELT</span>
+                </button>
+                <button type="button" class="cert-thumb" data-full="/work-portfolio-images/BlackbeltCert.png" data-caption="Black Belt: EQ Bank AI Centre of Enablement (GitHub Copilot)">
+                    <img src="/work-portfolio-images/BlackbeltCert.png" alt="EQ Bank AI Centre of Enablement Black Belt certificate" loading="lazy">
+                    <span class="cert-label">BLACK BELT</span>
+                </button>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// WHAT I DID</span>
+                <p class="whyme-text">Completed all three levels of EQ Bank's AI Centre of Enablement program within three months:</p>
+                <ul class="belt-list">
+                    <li><strong>White Belt:</strong> EQ Bank's enterprise AI tools for productivity, responsible AI use and prompt engineering fundamentals.</li>
+                    <li><strong>Blue Belt:</strong> designing, building and configuring Copilot Studio agents with approved enterprise connectors.</li>
+                    <li><strong>Black Belt:</strong> GitHub Copilot best practices and optimizing software development workflows.</li>
+                </ul>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// RESULT</span>
+                <p class="whyme-text">Earned the White, Blue and Black Belt certificates in three months, then put them to work. I built agents and automated workflows for my team and the teams around us that made their work at least 15% faster.</p>
+                <p class="whyme-text work-example">One example: a ServiceNow incident agent that sends a Microsoft Teams message every time a new incident is created, so tickets get picked up before their SLA expires. My manager and team were very happy with it.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// WHAT I LEARNED</span>
+                <p class="whyme-text">The fundamentals of Microsoft 365 Copilot and GitHub Copilot, how AI agents and harnesses work, and how to turn that into tools that save real people real time, instead of just knowing how the tools work.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// COMPETENCIES</span>
+                <ul class="competency-list">
+                    <li><span class="tag">life-long learning</span> I went past what my role required and completed all three belt levels in three months, then kept applying what I learned on the job.</li>
+                    <li><span class="tag">use of engineering tools</span> I used Copilot Studio and Power Automate to build working agents and workflows, like the ServiceNow-to-Teams incident alert I built for my team.</li>
+                    <li><span class="tag">economics &amp; project management</span> The agents made my team's work at least 15% faster, and the incident alerts help keep tickets inside their SLA.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TODO(Kyle): optional third work sample -->
     </div>
 
     <div id="projects" class="page-section" style="display: none;">
@@ -531,5 +664,81 @@
 })();
 </script>
 
+<script>
+// Certificates: thumbnail -> full-size lightbox; About quest -> WORK tab
+(function () {
+    var modal = document.getElementById('certModal');
+    var img = document.getElementById('certModalImg');
+    var title = document.getElementById('certModalTitle');
+    var closeBtn = document.getElementById('certModalClose');
+    var lastThumb = null;  // to return focus on close
+
+    // Open the clicked certificate full size
+    document.querySelectorAll('.cert-thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            lastThumb = btn;
+            img.src = btn.dataset.full;
+            img.alt = btn.querySelector('img').alt;
+            title.textContent = '// ' + btn.dataset.caption.toUpperCase();
+            modal.hidden = false;
+            closeBtn.focus();
+        });
+    });
+    // Close via X, backdrop click or Escape
+    function close() {
+        modal.hidden = true;
+        if (lastThumb) lastThumb.focus();
+    }
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+
+    // About page link: switch to the WORK tab, then scroll to the belts card
+    var link = document.getElementById('beltsQuestLink');
+    if (link) link.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector('.nav-item[data-target="work"]').click();
+        setTimeout(function () {
+            document.getElementById('ai-belts').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    });
+})();
+</script>
+<script>
+// Co-op preview video: open/close the modal and stop playback on close
+(function () {
+    var btn = document.getElementById('introVideoBtn');
+    var modal = document.getElementById('introVideoModal');
+    var video = document.getElementById('introVideo');
+    var closeBtn = document.getElementById('introVideoClose');
+    if (!btn || !modal || !video) return;
+
+    // Show the modal and start the video
+    function open() {
+        modal.hidden = false;
+        var play = video.play();
+        if (play && play.catch) play.catch(function () {}); // autoplay may be blocked; controls still work
+        closeBtn.focus();
+    }
+    // Hide the modal, pause and rewind so it doesn't keep playing in the background
+    function close() {
+        video.pause();
+        video.currentTime = 0;
+        modal.hidden = true;
+        btn.focus();
+    }
+
+    btn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    // Clicking the dark backdrop (outside the box) closes it
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    // Escape closes it too
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
 </body>
 </html>

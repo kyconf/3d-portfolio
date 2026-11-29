@@ -1345,99 +1345,83 @@ background-color: white;
     line-height: 1.6;
 }
 
-/* === CONTACT PAGE: NO-SCROLL OVERRIDES === */
+/* === CONTACT PAGE: SIZING ===
+   Shared by /2d-website and /2d-website/co-op. This used to be a
+   "no-scroll" block that shrank everything to fit one screen (7px labels,
+   9px values, 11px inputs) — unreadable. VT323 renders small for its size,
+   so these are deliberately large. The page scrolls like every other tab. */
 #contact .section-title { margin-bottom: 30px; }
 
+/* Intro line above the form */
 #contact .contact-blurb {
-    padding: 14px 20px;
-    margin-bottom: 16px;
-    font-size: 12px;
-    line-height: 1.8;
+    padding: 22px 28px;
+    margin-bottom: 24px;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #ccc;
 }
 
+/* Form: roomier gaps and bigger text */
 #contact .contact-form {
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding: 28px;
 }
-
-#contact .contact-form-row { gap: 14px; }
-
-#contact .contact-field { gap: 6px; }
-
+#contact .contact-form-row { gap: 20px; }
+#contact .contact-field { gap: 8px; }
+#contact .contact-field-label { font-size: 20px; }
 #contact .contact-input {
-    padding: 8px 12px;
-    font-size: 11px;
+    padding: 12px 16px;
+    font-size: 22px;
 }
-
-#contact .contact-textarea { min-height: 72px; }
-
+#contact .contact-textarea { min-height: 160px; }
 #contact .contact-submit {
-    padding: 8px 18px;
-    font-size: 10px;
+    padding: 14px 28px;
+    font-size: 14px;
 }
 
-#contact .contact-cards { gap: 12px; }
-
+/* Link cards: taller, with readable label and value */
+#contact .contact-cards { gap: 16px; }
 #contact .contact-card {
-    padding: 18px 20px;
-    gap: 8px;
+    padding: 28px 24px;
+    gap: 12px;
 }
+#contact .contact-icon { font-size: 26px; }
+#contact .contact-icon svg { width: 26px; height: 26px; }
+#contact .contact-label {
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+#contact .contact-value { font-size: 21px; }
 
-#contact .contact-icon { font-size: 13px; }
-#contact .contact-label { font-size: 7px; }
+/* Below wide-desktop widths 4 cards across wraps linkedin.com/in/kyconf mid-word, so use 2x2 */
+@media (max-width: 1500px) {
+    #contact .contact-cards { grid-template-columns: repeat(2, 1fr); }
+}
 
 /* === CONTACT: MOBILE ===
-   These must live AFTER the #contact no-scroll block and carry the same
-   ID specificity. Media queries add no specificity, so the plain
-   `.contact-*` rules in the max-width blocks above lose to `#contact .x`
-   and never actually apply on phones. */
+   Must stay AFTER the block above with the same #contact specificity —
+   media queries add none, so plain .contact-* rules would lose. */
 @media (max-width: 700px) {
-    #contact .contact-cards { gap: 10px; }
-
-    #contact .contact-card {
-        padding: 16px 14px;
-        gap: 8px;
+    #contact .contact-blurb {
+        padding: 16px 18px;
+        font-size: 19px;
     }
-
+    #contact .contact-form { padding: 20px; }
+    #contact .contact-form-row { grid-template-columns: 1fr; }
+    #contact .contact-field-label { font-size: 18px; }
+    #contact .contact-input { font-size: 20px; } /* stays >=16px so iOS doesn't zoom on focus */
+    #contact .contact-cards { gap: 12px; }
+    #contact .contact-card { padding: 20px 18px; }
     /* translateY sticks after tap on touch devices */
     #contact .contact-card:hover { transform: none; }
-
-    #contact .contact-label {
-        font-size: 8px;
-        letter-spacing: 1.5px;
-    }
-
-    #contact .contact-blurb {
-        padding: 12px 14px;
-        font-size: 11px;
-        line-height: 1.7;
-    }
-
-    #contact .contact-input { font-size: 16px; } /* <16px makes iOS zoom on focus */
+    #contact .contact-label { font-size: 14px; letter-spacing: 2px; }
+    #contact .contact-value { font-size: 19px; }
 }
 
 @media (max-width: 420px) {
-    /* Two columns leaves ~120px of content width — long handles like
-       linkedin.com/in/kyconf shred. Single column instead. */
+    /* Two columns is too narrow for linkedin.com/in/kyconf — one column */
     #contact .contact-cards { grid-template-columns: 1fr; }
-
-    #contact .contact-card {
-        flex-direction: row;
-        align-items: baseline;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 14px 14px;
-    }
-
-    #contact .contact-label {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    #contact .contact-value {
-        font-size: 10px;
-        flex-basis: 100%;
-    }
 }
 
 
@@ -1624,7 +1608,6 @@ background-color: white;
 .github-btn:hover svg {
     fill: #0a1530;
 }
-#contact .contact-value { font-size: 9px; }
 
 /* =========================================================
    PROJECT CARD — "VIEW" HINT
