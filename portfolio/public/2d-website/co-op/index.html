@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/2d-website/externals.css?v=20261129">
 <!-- Co-op-only styles, loaded after the shared sheet -->
-<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261129e">
+<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261205d">
 <link rel="icon" type="image/png" href="/bmoicon2.png">
 </head>
 <body>
@@ -81,6 +81,7 @@
 <main class="content-section">
     <div id="about" class="page-section">
         <h2 class="section-title"><span class="animarrow">>    </span>ABOUT ME</h2>
+
         <div class="about-grid">
 
             <!-- Left: profile card -->
@@ -110,12 +111,12 @@
             </div>
 
             <div class="about-right">
-                <div class="pixel-box bio-box">
+                <div class="pixel-box bio-box about-bio">
                     <p class="bio-greeting">Hey! I'm Kyle</p>
                     <p class="bio-text">A full stack developer who likes to dabble in a lot of cool things. Engineering, 3D modeling, games, cybersecurity — if it's interesting, I'm probably exploring it. Ask me anything, from anything to why I do what I do!</p>
-                    <br>
-                    
-                    <p><i>"When you're curious, you find plenty of interesting things to do." -Walt Disney</i></p>
+                    <!-- Purpose statement (Section 3): who the site is for and what's here -->
+                    <p class="about-purpose">This ePortfolio is for co-op employers and recruiters who want to see how I think and work, not just what I've done. Inside you'll find my goals and progress, my work and course projects with reflections and critiques, and the experience behind them.</p>
+                    <p class="about-quote"><i>"When you're curious, you find plenty of interesting things to do." -Walt Disney</i></p>
                     <div class="tag-container">
                         <span class="tag">cybersecurity</span>
                         <span class="tag">ai</span>
@@ -132,7 +133,7 @@
                     <p class="stat-header">⚔ ACTIVE QUESTS</p>
                     <div class="quest-item">
                         <span class="quest-dot"></span>
-                        <span class="quest-text">BSc Specialized Honours Computer Security @ York University</span>
+                        <span class="quest-text">BSc Specialized Honours Computer Science @ York University</span>
                     </div>
                     <div class="quest-item">
                         <span class="quest-dot"></span>
@@ -173,7 +174,7 @@
                 </a></li>
                 <li><a href="#" class="toc-card" data-goto="goals">
                     <span class="toc-num">02</span>
-                    <span class="toc-text"><span class="toc-title">Goals</span><span class="toc-desc">My S.M.A.R.T. goals and progress this work term</span></span>
+                    <span class="toc-text"><span class="toc-title">Goals</span><span class="toc-desc">My S.M.A.R.T. goals, progress, EQ reflection and engineering vision</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
                 <li><a href="#" class="toc-card" data-goto="work">
@@ -231,7 +232,7 @@
                 <div class="color-strip bg-secondary"></div>
                 <p class="whyme-num">02</p>
                 <h3 class="whyme-title">Security Mindset</h3>
-                <p class="whyme-text">Studying Computer Security at York and hold CompTIA Security+. I think about how things break while I'm building them.</p>
+                <p class="whyme-text">Studying Computer Science at York and hold CompTIA Security+. I think about how things break while I'm building them.</p>
                 <div class="tag-container">
                     <span class="tag">security+</span>
                     <span class="tag">nmap</span>
@@ -302,6 +303,10 @@
                         <span class="goal-kind">// ACADEMIC</span>
                     </div>
                     <p class="whyme-text">Use a four-step method (define the problem, list knowns and unknowns, plan, test) on every programming assignment and lab, log the errors I hit and how I fixed them, and raise my assignment average by at least 10 points over my first three Fall 2026 assignments.</p>
+                    <div class="goal-update">
+                        <span class="goal-kind goal-update-label">// PROGRESS UPDATE · DEC 2026 · APPLIED AT WORK</span>
+                        <p class="whyme-text">I'm on a full-time co-op term this fall, so I've been building this habit at work instead of in assignments. I've learned to think problems through for myself. When I don't know something, I know how to use the right tools to find out, and who the right people are to ask.</p>
+                    </div>
                 </div>
                 <div class="goal-item">
                     <div class="goal-item-top">
@@ -323,6 +328,10 @@
                         <span class="goal-kind">// ACADEMIC</span>
                     </div>
                     <p class="whyme-text">Write clear documentation (code comments, a README and a short note on design choices) for every assignment and project, get feedback on it from my TA or professor at least three times, and apply it to each next submission.</p>
+                    <div class="goal-update">
+                        <span class="goal-kind goal-update-label">// PROGRESS UPDATE · DEC 2026 · APPLIED AT WORK</span>
+                        <p class="whyme-text">I'm on a full-time co-op term this fall, so I've been building this habit at work instead of in assignments. I write clear documentation for every significant change I make, and I stay respectful and professional with everyone I work with.</p>
+                    </div>
                 </div>
                 <div class="goal-item">
                     <div class="goal-item-top">
@@ -344,6 +353,10 @@
                         <span class="goal-kind">// ACADEMIC</span>
                     </div>
                     <p class="whyme-text">Attend at least four events outside my required coursework (club meetings, a hackathon, guest talks) and write a half-page reflection after each on an idea I could apply to my studies or career.</p>
+                    <div class="goal-update">
+                        <span class="goal-kind goal-update-label">// PROGRESS UPDATE · DEC 2026 · APPLIED AT WORK</span>
+                        <p class="whyme-text">I'm on a full-time co-op term this fall, so I've been building this habit at work instead of in assignments. I question how things work and why they were built the way they were. Doing that, I pointed out flaws in an existing design, which led to a better result in production.</p>
+                    </div>
                 </div>
                 <div class="goal-item">
                     <div class="goal-item-top">
@@ -382,6 +395,63 @@
                 </li>
             </ol>
         </div>
+
+        <!-- EQ REFLECTION (Module 7): EQ in action, Retell / Relate / Reflect -->
+        <div class="pixel-box vision-box eq-box" id="eq-reflection">
+            <div class="color-strip bg-purple"></div>
+            <p class="whyme-num">EQ REFLECTION · EQ IN ACTION</p>
+            <h3 class="whyme-title">Knowing When to Ask for Help</h3>
+            <div class="work-block">
+                <span class="goal-kind">// RETELL</span>
+                <p class="whyme-text">During my co-op, I got stuck on a problem in my team's documentation that depended on information I couldn't have known unless someone on the team told me. I spent one to two hours trying to figure it out on my own before checking in with the senior analyst on my team. I did eventually find the cause, and I learned a lot along the way. But when I told him, he said it was a common issue with a standard fix he could have pointed me to in a few minutes.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// RELATE</span>
+                <p class="whyme-text">This falls under self-management, specifically achievement orientation. My drive to solve problems independently and prove I can handle my work is usually a strength, but here it cost me time that could have gone to other work. My self-assessment showed that I am very independent, which fits this pattern.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// REFLECT</span>
+                <p class="whyme-text">Next time, I'll either set a time limit before I reach out or, if I'm stumped, not stress myself out and ask my senior. I'll also come with a short summary of what I've already tried and document it, so the question is quick to answer and I can refer back to it for future problems. This taught me that asking for help isn't a weakness; it's part of working efficiently. As a professional, I want to balance independence with using the expertise around me.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// COMPETENCIES</span>
+                <ul class="competency-list">
+                    <li><span class="tag">individual &amp; teamwork</span> Working well on a team means knowing when to lean on a teammate's expertise instead of solving everything alone.</li>
+                    <li><span class="tag">life-long learning</span> I identified a habit holding me back and set concrete steps to change it: a time limit, a summary of what I've tried, and documenting the fix.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MY VISION AS AN ENGINEER (Module 8) -->
+        <div class="pixel-box vision-box" id="vision">
+            <div class="color-strip bg-accent"></div>
+            <p class="whyme-num">MY VISION AS AN ENGINEER</p>
+            <h3 class="whyme-title">Make Life Easy</h3>
+            <div class="vision-grid">
+                <div class="vision-text">
+                    <p class="whyme-text">I'm someone who likes making life easier for other people, and that's honestly why I like Computer Science. I want to be the engineer who makes technology disappear, so the people I support never have to think about it. The question someone may ask, I'm already ready to answer, the app they need is already there, and when something breaks it gets fixed ASAP without a week of back-and-forth. What sets me apart isn't knowing the newest tool. It's taking something messy, making it simple, and explaining it clearly to whoever needs it, while staying calm and professional no matter what. My vision is a workplace where technology quietly works for everyone, including people who don't think of themselves as "tech people," and where nothing gets thrown away that could have been fixed, reused or made better.</p>
+                    <p class="whyme-text">For the people I work with, that future means less time fighting with systems and more time on the work they were hired to do. For the organization, it means processes that are documented, repeatable and cheaper to run. As a future engineer, my duty to the public comes first, even before my employer (Professional Engineers Act, 1990). Sustainability means meeting today's needs without taking away from future generations, across social, environmental and economic impact. Socially, simple and well-documented systems are more accessible, because they don't punish someone for not knowing the workaround. Environmentally, a lot of IT waste comes from replacing hardware that still works. Keeping devices well managed and finding new uses for old ones keeps them out of landfills. Economically, I want to think about a system's cost over its whole life, not just the price to set it up (Engineers Canada, 2016).</p>
+                    <p class="whyme-text">This vision comes from who I already am. My top values are contribution and quality: I want my work to matter, and I want it done properly. Emotional intelligence has four domains: self-awareness, self-management, social awareness and relationship management, and my co-op as a Modern Workplace Analyst at EQ Bank put them into practice. By asking why certain processes were done the way they were, I cut down the time many of them took, which is achievement orientation. I also became someone people escalate problems to. They're usually already frustrated, so empathy and emotional self-control matter as much as the fix. To me, being professional no matter what means staying calm, listening first and explaining what I changed in plain language. If my employer's interests ever conflicted with the public good, my value of quality would guide me to raise it early instead of staying quiet. My growth area is still managing my own workload, since I tend to take on everything. Building systems that don't depend on me being available at all hours is better for everyone.</p>
+                </div>
+                <figure class="vision-photo">
+                    <img src="/work-portfolio-images/vision-raspberry-pi.jpg" alt="Kyle soldering a small screen onto a Raspberry Pi robot" loading="lazy">
+                    <figcaption>The Raspberry Pi robot I built for my mom, which tells her the weather and when her TTC bus is coming. My mom kept asking me both, so I built something that answers for me, using a weather feed and the TTC's live bus data. It's my whole vision in one box: notice what's a hassle for someone, build something simple and affordable that fixes it, and make it easy enough that they never have to think about the technology behind it.</figcaption>
+                </figure>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// COMPETENCIES</span>
+                <ul class="competency-list">
+                    <li><span class="tag">professionalism</span> I put the public good ahead of my employer, and staying calm, listening first and explaining changes in plain language is how I want to act on the job.</li>
+                    <li><span class="tag">impact on society &amp; the environment</span> My vision weighs social, environmental and economic impact, from accessible systems to keeping working hardware out of landfills.</li>
+                    <li><span class="tag">ethics &amp; equity</span> Technology should work for everyone, including people who don't see themselves as "tech people," and I'd raise a conflict with the public good early rather than stay quiet.</li>
+                </ul>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// REFERENCES</span>
+                <p class="vision-refs">Engineers Canada. (2016). <i>National guideline on sustainable development and environmental stewardship for professional engineers.</i></p>
+                <p class="vision-refs">Professional Engineers Act, R.R.O. 1990, Reg. 941, s. 77.</p>
+            </div>
+        </div>
     </div>
 
     <!-- WORK PORTFOLIO (co-op only) — Section 2.
@@ -389,6 +459,18 @@
          needs supervisor approval before it goes live. -->
     <div id="work" class="page-section" style="display: none;">
         <h2 class="section-title"><span class="animarrow">> </span> WORK PORTFOLIO</h2>
+
+        <!-- Biggest impact first (Peer Review 2): what an employer should see in 5 seconds -->
+        <div class="pixel-box impact-box">
+            <div class="color-strip bg-primary"></div>
+            <p class="stat-header">★ MY BIGGEST IMPACT AT EQ BANK</p>
+            <p class="bio-text impact-lead">I built Copilot agents and automated workflows that made my team's work at least 15% faster. One of them, a ServiceNow incident agent, posts to Microsoft Teams the moment an incident is created, so tickets are picked up before their SLA expires. <a href="#ai-belts" class="goal-link">See Work Project 02 ↓</a></p>
+            <div class="impact-stats">
+                <div class="impact-stat"><span class="impact-num">15%+</span><span class="impact-label">faster work for my team and nearby teams</span></div>
+                <div class="impact-stat"><span class="impact-num">100%</span><span class="impact-label">of staff can use Brand Kits in Copilot</span></div>
+                <div class="impact-stat"><span class="impact-num">3 IN 3</span><span class="impact-label">AI belts earned in three months</span></div>
+            </div>
+        </div>
 
         <!-- Role and organization -->
         <div class="pixel-box bio-box work-intro">
@@ -414,9 +496,12 @@
                 <span class="goal-kind">// HOW IT WORKS</span>
                 <p class="whyme-text">Brand kits keep an organization's official logos, colours and fonts in one place inside Microsoft 365 Copilot, so Copilot applies them automatically when someone generates a presentation or visual.</p>
                 <!-- Artifact: cropped so no internal agents or tooling show -->
-                <figure class="work-figure">
-                    <img src="/work-portfolio-images/brand-kits-cropped.png" alt="The Manage brand kits page in Microsoft 365 Copilot, showing a brand kit with its logo and colour palette" loading="lazy">
-                    <figcaption>The brand kits page in Microsoft 365 Copilot</figcaption>
+                <figure class="work-figure work-figure--large">
+                    <!-- Button so it opens in the same full-size viewer as the certificates -->
+                    <button type="button" class="zoom-thumb" data-full="/work-portfolio-images/brand-kits-cropped.png" data-caption="Brand kits in Microsoft 365 Copilot">
+                        <img src="/work-portfolio-images/brand-kits-cropped.png" alt="The Manage brand kits page in Microsoft 365 Copilot, showing a brand kit with its logo and colour palette" loading="lazy">
+                    </button>
+                    <figcaption><strong>What to look for:</strong> the brand kit's logo and colour palette. After the rollout, Copilot applies these automatically to every presentation it generates, so nobody has to add them by hand. Click to enlarge.</figcaption>
                 </figure>
             </div>
             <div class="work-block">
@@ -430,6 +515,17 @@
             <div class="work-block">
                 <span class="goal-kind">// WHAT I LEARNED</span>
                 <p class="whyme-text">In a regulated bank, a change that touches every user is as much about communication and paper trail as it is about the technical switch. I learned why every large change needs documented approvals and a rollback plan, and how much faster things move when everyone affected is lined up before the change window instead of after.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// HOW THIS CONNECTS TO MY GOALS</span>
+                <p class="whyme-text">This is my Communication goal in practice: a tenant-wide change only goes through if every team and approver understands it. It also prepares me for my next role as a Microsoft 365 Copilot Consultant intern at IBM, where rolling out Microsoft 365 features for clients is the job.</p>
+            </div>
+            <div class="work-block critique-block">
+                <span class="goal-kind">// CRITIQUE</span>
+                <!-- TODO(Kyle): critique drafted for you; make sure it is honest and in your words -->
+<p class="whyme-text"><span class="crit-k">What worked:</span> Lining up the teams and approvers before the change window meant the change went through without surprises.</p>
+<p class="whyme-text"><span class="crit-k">What I'd do differently:</span> I'd define how to measure success before go-live. I know the whole company can use brand kits now, but I didn't track how many people actually use them or how much time it saves, so the result is harder to prove than it should be.</p>
+<p class="whyme-text"><span class="crit-k">What it taught me about myself:</span> I tend to focus on getting the technical part working. This project showed me that in an enterprise, the people, approvals and documentation are half of the engineering.</p>
             </div>
             <!-- Competency tags: 1-3 of the 12 Lassonde competencies, each with a caption saying why. -->
             <div class="work-block">
@@ -462,6 +558,7 @@
                     <span class="cert-label">BLACK BELT</span>
                 </button>
             </div>
+            <p class="cert-caption"><strong>What these show:</strong> each belt is one level of EQ Bank's internal AI training, from responsible AI use to building Copilot Studio agents to GitHub Copilot. Finishing all three in three months is my evidence for Life-Long Learning, and the agents described below show how I applied it. Click any certificate to enlarge.</p>
             <div class="work-block">
                 <span class="goal-kind">// WHAT I DID</span>
                 <p class="whyme-text">Completed all three levels of EQ Bank's AI Centre of Enablement program within three months:</p>
@@ -479,6 +576,10 @@
             <div class="work-block">
                 <span class="goal-kind">// WHAT I LEARNED</span>
                 <p class="whyme-text">The fundamentals of Microsoft 365 Copilot and GitHub Copilot, how AI agents and harnesses work, and how to turn that into tools that save real people real time, instead of just knowing how the tools work.</p>
+            </div>
+            <div class="work-block">
+                <span class="goal-kind">// HOW THIS CONNECTS TO MY GOALS</span>
+                <p class="whyme-text">This is the clearest progress on my Curiosity &amp; Imagination workplace goal, which was to explore Microsoft 365 features my organization doesn't use yet, like Copilot and Power Automate, and pitch time-saving ideas. The agents I built are those ideas put into practice, and they lead straight into my Copilot consulting role at IBM.</p>
             </div>
             <div class="work-block">
                 <span class="goal-kind">// COMPETENCIES</span>
@@ -522,6 +623,10 @@
                     <p class="whyme-text">Leading a team is mostly about keeping everyone unblocked and on the same page. Short stand-ups and a clear sprint board did more for our schedule than any single feature, and that same habit of planning and communicating early is what I now use at EQ Bank.</p>
                 </div>
                 <div class="work-block">
+                    <span class="goal-kind">// HOW THIS CONNECTS TO MY GOALS</span>
+                    <p class="whyme-text">Running stand-ups and demos built the habits behind my Communication goal: explaining work clearly and keeping everyone aligned. It's also where I first practised the sprint planning and stakeholder updates I now use at EQ Bank.</p>
+                </div>
+                <div class="work-block">
                     <span class="goal-kind">// ARTIFACT</span>
                     <p class="whyme-text"><a href="https://github.com/kyconf/project-yuevents" target="_blank" rel="noopener noreferrer" class="goal-link">View the source code on GitHub ↗</a></p>
                 </div>
@@ -554,6 +659,17 @@
                     <span class="goal-kind">// WHAT I LEARNED</span>
                     <!-- TODO(Kyle): check this is in your words -->
                     <p class="whyme-text">A scanner's list of CVEs isn't the answer on its own. Many findings turned out to be false positives, so testing each one before reporting it mattered more than the scan itself. I also learned that a security report is only useful if the person reading it, technical or not, knows what to fix first.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// HOW THIS CONNECTS TO MY GOALS</span>
+                    <p class="whyme-text">This follows the four-step method from my Critical Thinking &amp; Problem-Solving academic goal: define the problem, list what's known, plan, then test. It's also the kind of security work I want to keep doing alongside my Computer Science degree.</p>
+                </div>
+                <div class="work-block critique-block">
+                    <span class="goal-kind">// CRITIQUE</span>
+                    <!-- TODO(Kyle): critique drafted for you; make sure it is honest and in your words -->
+<p class="whyme-text"><span class="crit-k">What worked:</span> Automatically testing each CVE with Metasploit cut out false positives, so the report only flags risks that are real.</p>
+<p class="whyme-text"><span class="crit-k">What I'd do differently:</span> I only tested a small homelab that I set up myself. Next time I'd add authenticated scans and try it on a larger, messier network, because real environments are rarely that clean.</p>
+<p class="whyme-text"><span class="crit-k">What it taught me about myself:</span> I don't like trusting a tool's output without proving it. That instinct to verify before I report is the security mindset I want to bring to every job.</p>
                 </div>
                 <div class="work-block">
                     <span class="goal-kind">// ARTIFACT</span>
@@ -716,7 +832,7 @@
         <div class="edu-grid">
             <div class="pixel-box edu-card">
                 <div class="color-strip bg-primary"></div>
-                <p class="exp-role">BSc Specialized Honours, Computer Security</p>
+                <p class="exp-role">BSc Specialized Honours, Computer Science</p>
                 <p class="exp-company">York University · Lassonde School of Engineering · Toronto, CA</p>
                 <p class="whyme-text">Expected graduation: June 2028. Co-op stream.</p>
             </div>
@@ -832,7 +948,7 @@
   <div class="footer-line"></div>
 
   <p>© 2026 Kyle Fernandez · <a href="mailto:keycolinf@gmail.com" class="footer-email">keycolinf@gmail.com</a></p>
-  <p class="footer-updated">Last updated: November 29, 2026</p>
+  <p class="footer-updated">Last updated: December 4, 2026</p>
 
   <div class="social-links">
     <a href="https://github.com/kyconf" target="_blank" rel="noopener noreferrer">
@@ -958,7 +1074,7 @@ document.querySelectorAll('a.goal-link[href^="#"]').forEach(function (a) {
     var lastThumb = null;  // to return focus on close
 
     // Open the clicked certificate full size
-    document.querySelectorAll('.cert-thumb').forEach(function (btn) {
+    document.querySelectorAll('.cert-thumb, .zoom-thumb').forEach(function (btn) {
         btn.addEventListener('click', function () {
             lastThumb = btn;
             img.src = btn.dataset.full;

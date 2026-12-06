@@ -561,3 +561,150 @@
 .featured-more {
     margin: 8px 0 16px;
 }
+
+/* --- Critique block: amber accent so it reads as self-assessment --- */
+.critique-block {
+    border-left: 3px solid var(--amber);
+    padding-left: 12px;
+}
+.critique-block .goal-kind {
+    color: var(--amber);
+}
+.critique-block .whyme-text + .whyme-text {
+    margin-top: 8px;
+}
+.crit-k {
+    color: var(--amber);
+}
+
+/* --- WORK: biggest impact first --- */
+.impact-box {
+    position: relative;
+    margin-bottom: 24px;
+}
+.impact-lead {
+    margin: 10px 0 16px;
+}
+.impact-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+.impact-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 2px solid var(--gray);
+    background: #141414;
+}
+.impact-num {
+    font-family: 'Silkscreen', monospace;
+    font-size: 22px;
+    color: var(--green);
+}
+.impact-label {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    color: #ccc;
+}
+
+/* --- WORK: larger, zoomable brand kits screenshot --- */
+.work-figure--large {
+    max-width: 560px;
+}
+.zoom-thumb {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: zoom-in;
+}
+.zoom-thumb:hover img,
+.zoom-thumb:focus-visible img {
+    border-color: var(--green);
+}
+.work-figure figcaption strong,
+.cert-caption strong {
+    color: var(--green);
+    font-weight: normal;
+}
+
+/* --- WORK: explanation under the certificates --- */
+.cert-caption {
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #aaa;
+    margin: 10px 0 0;
+}
+
+/* --- GOALS: My Vision as an Engineer --- */
+.vision-box {
+    position: relative;
+    margin-top: 24px;
+    padding: 24px;
+}
+/* Text 65% | photo 35%; photo stacks under the text on narrow screens */
+.vision-grid {
+    display: grid;
+    grid-template-columns: 13fr 7fr;
+    gap: 28px;
+    align-items: start;
+    margin-top: 12px;
+}
+.vision-text .whyme-text + .whyme-text {
+    margin-top: 12px;
+}
+.vision-photo {
+    margin: 0;
+}
+.vision-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--gray);
+}
+.vision-photo figcaption {
+    font-family: 'VT323', monospace;
+    font-size: 17px;
+    line-height: 1.45;
+    color: #aaa;
+    margin-top: 8px;
+}
+.vision-refs {
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    color: #999;
+    margin: 0 0 4px;
+    padding-left: 24px;
+    text-indent: -24px;   /* hanging indent, APA style */
+}
+@media (max-width: 800px) {
+    .vision-grid { grid-template-columns: 1fr; }
+}
+
+/* --- ABOUT: bio box with the purpose statement (co-op only) ---
+   The shared .bio-box uses 1.8 line-height at 21px, which got tall once the
+   purpose paragraph was added. Tighter here, and each paragraph has its own
+   role: bio (white), purpose (lighter, green rule), quote (muted). */
+.about-bio {
+    line-height: 1.5;
+}
+.about-bio .bio-text {
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+.about-bio .about-purpose {
+    font-size: 19px;
+    color: #ccc;
+    border-left: 3px solid var(--green);
+    padding-left: 12px;
+    margin-bottom: 14px;
+}
+.about-bio .about-quote {
+    font-size: 18px;
+    color: #9ca3af;
+    margin-bottom: 16px;
+}
