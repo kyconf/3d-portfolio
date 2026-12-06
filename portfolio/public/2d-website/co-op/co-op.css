@@ -708,3 +708,10 @@
     color: #9ca3af;
     margin-bottom: 16px;
 }
+
+/* --- EXPERIENCE: band and status chip share one colour per card --- */
+.bg-ibm { background-color: #0f62fe; }   /* IBM blue (IBM Blue 60) */
+.exp-status.exp-status--ibm    { color: #0f62fe; border-color: #0f62fe; }
+.exp-status.exp-status--yellow { color: #ffd000; border-color: #ffd000; }
+.exp-status.exp-status--purple { color: #b420e1; border-color: #b420e1; }
+.exp-status.exp-status--blue   { color: #2962e8; border-color: #2962e8; }
