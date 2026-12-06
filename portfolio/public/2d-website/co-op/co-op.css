@@ -710,8 +710,70 @@
 }
 
 /* --- EXPERIENCE: band and status chip share one colour per card --- */
-.bg-ibm { background-color: #0f62fe; }   /* IBM blue (IBM Blue 60) */
-.exp-status.exp-status--ibm    { color: #0f62fe; border-color: #0f62fe; }
+.bg-ibm { background-color: #0e63fe; }   /* sampled from the IBM logo photo */
+.exp-status.exp-status--ibm    { color: #0e63fe; border-color: #0e63fe; }
 .exp-status.exp-status--yellow { color: #ffd000; border-color: #ffd000; }
 .exp-status.exp-status--purple { color: #b420e1; border-color: #b420e1; }
 .exp-status.exp-status--blue   { color: #2962e8; border-color: #2962e8; }
+
+/* --- EXPERIENCE: company logo in the title row; status chip moved into the meta row --- */
+.exp-logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 6px;
+}
+.exp-meta {
+    align-items: center;        /* chip lines up with the dates beside it */
+}
+.exp-meta .exp-status {
+    font-size: 9px;
+    padding: 4px 10px;
+}
+@media (max-width: 500px) {
+    .exp-logo { width: 44px; height: 44px; }
+}
+
+/* Timeline dots match their card's band */
+.exp-node-dot.exp-node-dot--ibm    { background: #0e63fe; }
+.exp-node-dot.exp-node-dot--yellow { background: #ffd000; }
+.exp-node-dot.exp-node-dot--purple { background: #b420e1; }
+.exp-node-dot.exp-node-dot--blue   { background: #2962e8; }
+
+/* IBM logo a little wider (extends left, since it sits at the right edge).
+   cover crops the photo's plain blue margins, so nothing is distorted. */
+.exp-logo[src="/ibm.jpg"] {
+    width: 60px;
+    object-fit: cover;
+}
+@media (max-width: 500px) {
+    .exp-logo[src="/ibm.jpg"] { width: 50px; }
+}
+
+/* --- EXPERIENCE: job title + company sit vertically centred against the logo ---
+   The shared sheet top-aligns this row, so with a 56px logo the text hugged the
+   top and left an uneven gap below. Centre it, and pin the text's own margins so
+   the role → company spacing is the only gap inside the heading. */
+.exp-card-top {
+    align-items: center;
+}
+.exp-heading p {
+    margin: 0;
+}
+.exp-heading .exp-role {
+    margin-bottom: 6px;
+}
+
+/* --- EXPERIENCE: bullet squares match the card's band --- */
+.exp-card--ibm    .exp-desc li::before { background: #0e63fe; }
+.exp-card--yellow .exp-desc li::before { background: #ffd000; }
+.exp-card--purple .exp-desc li::before { background: #b420e1; }
+.exp-card--blue   .exp-desc li::before { background: #2962e8; }
+
+/* --- EXPERIENCE: hover border + tint match the card's band ---
+   The shared sheet hovers every card in amber; each card uses its own colour. */
+.exp-card.exp-card--ibm:hover    { border-color: #0e63fe; background: rgba(14, 99, 254, 0.07); }
+.exp-card.exp-card--yellow:hover { border-color: #ffd000; background: rgba(255, 208, 0, 0.06); }
+.exp-card.exp-card--purple:hover { border-color: #b420e1; background: rgba(180, 32, 225, 0.07); }
+.exp-card.exp-card--blue:hover   { border-color: #2962e8; background: rgba(41, 98, 232, 0.07); }
