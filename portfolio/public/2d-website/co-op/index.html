@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/2d-website/externals.css?v=20261129">
 <!-- Co-op-only styles, loaded after the shared sheet -->
-<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261211b">
+<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261211c">
 <link rel="icon" type="image/png" href="/bmoicon2.png">
 </head>
 <body>
@@ -208,7 +208,7 @@
             </ol>
         </nav>
 
-        <!-- WHY WORK WITH ME: the six reasons, each pointing at evidence elsewhere on the site -->
+        <!-- WHY WORK WITH ME: seven reasons (the first spans the row), each pointing at evidence elsewhere on the site -->
         <div class="exp-divider home-divider">
             <span class="exp-divider-line"></span>
             <span class="exp-divider-label">// WHY WORK WITH ME</span>
@@ -219,9 +219,23 @@
             <p class="bio-text">I build things because I'm curious, and I build things to make life easier for myself and others. That's how a Raspberry Pi turned into a talking BMO, and how a vulnerability scanner turned into a pen-testing pipeline. I bring that same energy to a team.</p>
         </div>
         <div class="whyme-grid">
-            <div class="pixel-box whyme-card">
+            <!-- Reason 01: the headline reason, full width -->
+            <div class="pixel-box whyme-card whyme-card--lead">
                 <div class="color-strip bg-primary"></div>
                 <p class="whyme-num">01</p>
+                <h3 class="whyme-title">Proactive &amp; Accountable</h3>
+                <p class="whyme-text">I'm proactive. I take ownership of and accountability for anything assigned to me, and I plan ahead so problems are handled before they become emergencies.</p>
+                <div class="tag-container">
+                    <span class="tag">ownership</span>
+                    <span class="tag">accountability</span>
+                    <span class="tag">planning ahead</span>
+                    <span class="tag">initiative</span>
+                    <span class="tag">reliability</span>
+                </div>
+            </div>
+            <div class="pixel-box whyme-card">
+                <div class="color-strip bg-primary"></div>
+                <p class="whyme-num">02</p>
                 <h3 class="whyme-title">Ships Real Projects</h3>
                 <p class="whyme-text">Full-stack apps, a computer-vision ASL interpreter, a CVE risk-report pipeline and a hardware BMO-bot.</p>
                 <div class="tag-container">
@@ -233,7 +247,7 @@
             </div>
             <div class="pixel-box whyme-card">
                 <div class="color-strip bg-secondary"></div>
-                <p class="whyme-num">02</p>
+                <p class="whyme-num">03</p>
                 <h3 class="whyme-title">Security Mindset</h3>
                 <p class="whyme-text">Studying Computer Science at York and hold CompTIA Security+. I think about how things break while I'm building them.</p>
                 <div class="tag-container">
@@ -245,7 +259,7 @@
             </div>
             <div class="pixel-box whyme-card">
                 <div class="color-strip bg-accent"></div>
-                <p class="whyme-num">03</p>
+                <p class="whyme-num">04</p>
                 <h3 class="whyme-title">Real Enterprise Experience</h3>
                 <p class="whyme-text">Modern Workplace Analyst Intern at EQ Bank, working with Intune, Entra, Defender and conditional access. I present PoCs to teams and help deploy and test applications.</p>
                 <div class="tag-container">
@@ -257,7 +271,7 @@
             </div>
             <div class="pixel-box whyme-card">
                 <div class="color-strip bg-destructive"></div>
-                <p class="whyme-num">04</p>
+                <p class="whyme-num">05</p>
                 <h3 class="whyme-title">Creative Thinking</h3>
                 <p class="whyme-text">You're on a 2D site inside a 3D room I modelled in Blender.</p>
                 <div class="tag-container">
@@ -268,7 +282,7 @@
             </div>
             <div class="pixel-box whyme-card">
                 <div class="color-strip bg-purple"></div>
-                <p class="whyme-num">05</p>
+                <p class="whyme-num">06</p>
                 <h3 class="whyme-title">Follows Through</h3>
                 <p class="whyme-text">Co-authored a published research paper on plywood made from Philippine mahogany and gmelina.</p>
                 <div class="tag-container">
@@ -278,7 +292,7 @@
             </div>
             <div class="pixel-box whyme-card">
                 <div class="color-strip bg-blue"></div>
-                <p class="whyme-num">06</p>
+                <p class="whyme-num">07</p>
                 <h3 class="whyme-title">Easy to Work With</h3>
                 <p class="whyme-text">I explain technical work clearly, ask good questions and pick up new tools fast. Outside code, I boulder and play piano, guitar and banduria.</p>
                 <div class="tag-container">
@@ -729,7 +743,7 @@
             <div class="pixel-box work-card">
                 <div class="color-strip bg-blue"></div>
                 <p class="whyme-num">FEATURED PROJECT 03 · PERSONAL PROJECT · HARDWARE</p>
-                <h3 class="whyme-title">Interactive BMO Bot: A Raspberry Pi Assistant for My Mom</h3>
+                <h3 class="whyme-title">Interactive BMO Bot: A Raspberry Pi Assistant</h3>
                 <div class="vision-grid project-media-grid">
                     <div>
                         <div class="work-block">
@@ -771,7 +785,6 @@
                 </div>
             </div>
             <p class="stat-header featured-more">// MORE PROJECTS</p>
-            <p class="goals-note">Shorter entries. Click a card for details and a video where there is one.</p>
         </div>
         <div id="projects-grid" class="grid-container">
             </div>
@@ -1309,7 +1322,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var notes = {
         'asl sign language interpreter': ['use of engineering tools', 'Built in a 24-hour hackathon (UNHack, Dec 2024): a real-time sign classifier using MediaPipe and OpenCV hand tracking with a Keras model.'],
         '3-d portfolio': ['design', 'This site. I modelled the 3D room in Blender and built both the 3D and 2D versions with three.js and Vite.'],
-        'beyond education sat simulator': ['impact on society & the environment', 'Freelance work for Beyond Education Academy, used by 200+ students to practise for the SAT.'],
+        'beyond education sat simulator': ['integrating ai into education', 'Freelance work for Beyond Education Academy, used by 200+ students to practise for the SAT.'],
         'ml-automation-classifier & transcriber': ['problem analysis', 'Built at Paul\'s Academy: it cut a 3-hour exam-preparation workflow to under 5 minutes.']
     };
     var featured = ['interactive bmo bot', 'yorku event hub', 'automated vulnerability assessment & pen testing'];

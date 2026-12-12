@@ -1110,3 +1110,48 @@
 .site-toc .toc-purpose {
     margin-bottom: 22px;
 }
+
+/* --- WHY ME: the first reason spans the whole row --- */
+.whyme-card--lead {
+    grid-column: 1 / -1;
+}
+
+/* --- Why Me video: 8-bit play button ---
+   A square badge with stepped (pixel) corners, a pixel bevel, and a
+   triangle drawn as a staircase instead of a smooth glyph. */
+.video-card-play {
+    width: 56px;
+    height: 56px;
+    background: var(--green);
+    font-size: 0;                 /* hide the ▶ glyph; the triangle below replaces it */
+    box-shadow: inset 4px 4px 0 #a7f5c4, inset -4px -4px 0 #1f8a4c;
+    clip-path: polygon(
+        0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+        calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+        100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+        8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+    );
+    transition: transform 0.1s steps(2);
+}
+/* Pixel triangle: 4px steps, pointing right */
+.video-card-play::after {
+    content: '';
+    width: 20px;
+    height: 24px;
+    margin-left: 4px;
+    background: var(--navy);
+    clip-path: polygon(
+        0 0, 4px 0, 4px 2px, 8px 2px, 8px 6px, 12px 6px, 12px 8px, 16px 8px, 16px 10px, 20px 10px,
+        20px 14px, 16px 14px, 16px 16px, 12px 16px, 12px 18px, 8px 18px, 8px 22px, 4px 22px, 4px 24px, 0 24px
+    );
+}
+/* The badge "presses" on hover, like a game button */
+.video-card:hover .video-card-play,
+.video-card:focus-visible .video-card-play {
+    transform: translate(2px, 2px);
+    box-shadow: inset 4px 4px 0 #1f8a4c, inset -4px -4px 0 #a7f5c4;  /* bevel flips: pressed */
+}
+/* Pixelated look for the poster behind it */
+.video-card-thumb img {
+    image-rendering: pixelated;
+}
