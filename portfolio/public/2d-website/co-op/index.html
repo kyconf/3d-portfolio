@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kyle's 2D | co-op</title>
+<title>Kyle Fernandez | ePortfolio</title>
+<meta name="description" content="ePortfolio of Kyle Fernandez, Computer Science student at York University (Lassonde) and co-op intern.">
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/2d-website/externals.css?v=20261129">
 <!-- Co-op-only styles, loaded after the shared sheet -->
-<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261205p">
+<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261211">
 <link rel="icon" type="image/png" href="/bmoicon2.png">
 </head>
 <body>
@@ -43,7 +44,7 @@
   <div class="pixel-box video-box" role="dialog" aria-modal="true" aria-labelledby="introVideoTitle">
     <div class="color-strip bg-primary"></div>
     <div class="video-head">
-      <h3 class="confirm-title" id="introVideoTitle">// ABOUT ME, IN 30 SECONDS</h3>
+      <h3 class="confirm-title" id="introVideoTitle">// WHY ME VIDEO</h3>
       <button type="button" class="video-close" id="introVideoClose" aria-label="Close video">[ X ]</button>
     </div>
     <!-- preload="none": the file only downloads once someone opens it -->
@@ -64,23 +65,29 @@
   </div>
 </div>
 <div class="nav-container">
-    <nav class="nav-bar">
-        <a class="nav-item active" data-target="about">ABOUT</a>
-        <a class="nav-item" data-target="whyme">WHY ME</a>
-        <a class="nav-item" data-target="goals">GOALS</a>
-        <a class="nav-item" data-target="work">WORK</a>
-        <a class="nav-item" data-target="projects">PROJECTS</a>
-        <a class="nav-item" data-target="experience">EXPERIENCE</a>
-        <a class="nav-item" data-target="skills">SKILLS</a>
-        <a class="nav-item" data-target="contact">CONTACT</a>
+    <nav class="nav-bar" aria-label="Main menu">
+        <a class="nav-item active" data-target="about" href="#home">HOME</a>
+        <a class="nav-item" data-target="career" href="#career">CAREER</a>
+        <a class="nav-item" data-target="goals" href="#goals">GOALS</a>
+        <a class="nav-item" data-target="work" href="#work-portfolio">WORK PORTFOLIO</a>
+        <a class="nav-item" data-target="projects" href="#projects">PROJECTS</a>
+        <a class="nav-item" data-target="contact" href="#contact">CONTACT</a>
     </nav>
 </div>
 
 
 
 <main class="content-section">
+    <!-- HOME / ABOUT ME -->
     <div id="about" class="page-section">
-        <h2 class="section-title"><span class="animarrow">>    </span>ABOUT ME</h2>
+        <h2 class="section-title"><span class="animarrow">>    </span>HOME: ABOUT ME</h2>
+
+        <!-- Purpose statement: who I am, who this site is for, what's inside -->
+        <div class="pixel-box purpose-box">
+            <div class="color-strip bg-primary"></div>
+            <p class="bio-greeting">* About this ePortfolio</p>
+            <p class="purpose-text">I'm Kyle Fernandez, a Computer Science student at York University's Lassonde School of Engineering and a Modern Workplace Analyst co-op intern at EQ Bank. This ePortfolio is for co-op employers, recruiters and my COOP 2100 reviewers. You'll find my career history and resume, my S.M.A.R.T. goals and progress, samples from my co-op and my own projects, each with a reflection on what I learned and how it connects to my goals.</p>
+        </div>
 
         <div class="about-grid">
 
@@ -88,16 +95,16 @@
             <div class="profile-card pixel-box">
                 <div class="pixel-art-placeholder" style="position:relative;overflow:hidden;margin-bottom:-10px;">
                     <!-- HD photo underneath -->
-                    <img src="/2d-website/profile1.jpg" alt="Profile Photo" class="avatar-img avatar-hd">
+                    <img src="/2d-website/profile1.jpg" alt="Portrait of Kyle Fernandez" class="avatar-img avatar-hd">
                     <!-- Pixel art on top, fades out after load -->
-                    <img src="/2d-website/pxArt.png" alt="Pixel Avatar" class="avatar-img avatar-pixel">
+                    <img src="/2d-website/pxArt.png" alt="" aria-hidden="true" class="avatar-img avatar-pixel">
                 </div>
                 <div class="profile-info">
                     <p class="profile-name">KYLE_FERNANDEZ</p>
-                    <p class="profile-role">// full stack dev</p>
+                    <p class="profile-role">// computer science @ york</p>
                     <div class="profile-status">
                         <span class="status-dot"></span>
-                        <span class="status-text">online</span>
+                        <span class="status-text">open to opportunities</span>
                     </div>
                 </div>
                 <div class="profile-stats">
@@ -105,18 +112,17 @@
                     <div class="profile-stat"><span class="stat-k">EDU</span><span class="stat-v">York University</span></div>
                     <div class="profile-stat"><span class="stat-k">GRAD</span><span class="stat-v">June 2028</span></div>
                 </div>
-                <a href="/RESUME.pdf" download class="resume-btn"> RESUME</a>
-                <!-- Opens the co-op preview video in a modal -->
-                <button type="button" class="resume-btn intro-video-btn" id="introVideoBtn" aria-haspopup="dialog">▶ WATCH MY INTRO</button>
+                <!-- Resume opens in a new tab so it can be read before downloading -->
+                <a href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" class="resume-btn">RESUME (PDF)</a>
+                <a href="https://www.linkedin.com/in/kyconf/" target="_blank" rel="noopener noreferrer" class="resume-btn">LINKEDIN</a>
             </div>
 
             <div class="about-right">
                 <div class="pixel-box bio-box about-bio">
-                    <p class="bio-greeting">* Hey, I'm Kyle</p>
-                    <p class="bio-text">A full stack developer who likes to dabble in a lot of cool things. Engineering, 3D modeling, games, cybersecurity — if it's interesting, I'm probably exploring it. Ask me anything, from anything to why I do what I do!</p>
-                    <!-- Purpose statement (Section 3): who the site is for and what's here -->
-                    <p class="about-purpose">This ePortfolio is for co-op employers and recruiters who want to see how I think and work, not just what I've done. Inside you'll find my goals and progress, my work and personal projects with reflections and critiques, and the experience behind them.</p>
-                    <p class="about-quote"><i>"When you're curious, you find plenty of interesting things to do." -Walt Disney</i></p>
+                    <p class="bio-greeting">* Hi, I'm Kyle</p>
+                    <p class="bio-text">I'm a BSc Specialized Honours Computer Science student at York University, graduating in June 2028. This fall I'm on my first co-op term as a Modern Workplace Analyst Intern at EQ Bank, where I manage endpoints and build AI agents that speed up my team's work. In January 2027 I start as a Microsoft 365 Copilot Consultant intern at IBM. Outside work, I build things that make life easier, from a Raspberry Pi robot for my mom to a vulnerability-scanning pipeline for my homelab.</p>
+                    <p class="about-purpose"><span class="crit-k">Career goal:</span> to become the engineer who makes technology disappear for the people who use it, by building secure, well-documented workplace systems and AI tools that just work. <a href="#vision" class="goal-link">Read my vision as an engineer ↗</a></p>
+                    <p class="about-quote"><i>"When you're curious, you find plenty of interesting things to do." (Walt Disney)</i></p>
                     <div class="tag-container">
                         <span class="tag">cybersecurity</span>
                         <span class="tag">ai</span>
@@ -128,6 +134,19 @@
                         <span class="tag">piano/guitar/banduria</span>
                     </div>
                 </div>
+
+                <!-- Why Me video: shown as a thumbnail so it's the first thing people see -->
+                <button type="button" class="pixel-box video-card" id="introVideoBtn" aria-haspopup="dialog">
+                    <span class="video-card-thumb">
+                        <img src="/work-portfolio-images/co-op-preview-poster.jpg" alt="" loading="lazy">
+                        <span class="video-card-play" aria-hidden="true">▶</span>
+                    </span>
+                    <span class="video-card-text">
+                        <span class="goal-kind">// WHY ME VIDEO · 0:32</span>
+                        <span class="video-card-title">Watch my Why Me video</span>
+                        <span class="video-card-desc">Who I am and what I'd bring to your team, in 30 seconds.</span>
+                    </span>
+                </button>
 
                 <div class="pixel-box quest-box">
                     <p class="stat-header">⚔ ACTIVE QUESTS</p>
@@ -141,7 +160,7 @@
                     </div>
                     <div class="quest-item">
                         <span class="quest-dot"></span>
-                        <span class="quest-text">Learning more about AI / ML & Networks</span>
+                        <span class="quest-text">Learning more about AI / ML &amp; Networks</span>
                     </div>
 
                     <p class="stat-header quest-header--done">✔ COMPLETED</p>
@@ -155,63 +174,53 @@
                     </div>
                     <div class="quest-item quest-item--done">
                         <span class="quest-dot"></span>
-                        <a href="#ai-belts" class="quest-text quest-link" id="beltsQuestLink">EQ Bank AI White, Blue &amp; Black Belt Certificates ↗</a>
+                        <a href="#ai-belts" class="quest-text quest-link goal-link">EQ Bank AI White, Blue &amp; Black Belt Certificates ↗</a>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- Table of contents: descriptive links to every tab -->
+        <!-- Table of contents: one descriptive link per page -->
         <nav class="pixel-box site-toc" aria-label="Table of contents">
             <p class="stat-header">☰ TABLE OF CONTENTS</p>
-            <!-- Each entry is a box; the whole box (and its arrow) opens that tab -->
             <ol class="toc-list">
-                <li><a href="#" class="toc-card" data-goto="whyme">
+                <li><a href="#career" class="toc-card" data-goto="career">
                     <span class="toc-num">01</span>
-                    <span class="toc-text"><span class="toc-title">Why Me</span><span class="toc-desc">Six reasons to hire me, with evidence</span></span>
+                    <span class="toc-text"><span class="toc-title">Career</span><span class="toc-desc">Experience at IBM, EQ Bank and three other roles, plus education, resume, skills and research</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
-                <li><a href="#" class="toc-card" data-goto="goals">
+                <li><a href="#goals" class="toc-card" data-goto="goals">
                     <span class="toc-num">02</span>
-                    <span class="toc-text"><span class="toc-title">Goals</span><span class="toc-desc">My S.M.A.R.T. goals, progress, EQ reflection and engineering vision</span></span>
+                    <span class="toc-text"><span class="toc-title">Goals</span><span class="toc-desc">S.M.A.R.T. goals with progress updates, my EQ reflection and my vision as an engineer</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
-                <li><a href="#" class="toc-card" data-goto="work">
+                <li><a href="#work-portfolio" class="toc-card" data-goto="work">
                     <span class="toc-num">03</span>
-                    <span class="toc-text"><span class="toc-title">Work Portfolio</span><span class="toc-desc">EQ Bank projects, results and certificates</span></span>
+                    <span class="toc-text"><span class="toc-title">Work Portfolio</span><span class="toc-desc">EQ Bank co-op: the Brand Kits rollout and the AI belts and agents, with reflections</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
-                <li><a href="#" class="toc-card" data-goto="projects">
+                <li><a href="#projects" class="toc-card" data-goto="projects">
                     <span class="toc-num">04</span>
-                    <span class="toc-text"><span class="toc-title">Projects</span><span class="toc-desc">YorkU Event Hub and my vulnerability assessment pipeline</span></span>
+                    <span class="toc-text"><span class="toc-title">Projects</span><span class="toc-desc">YorkU Event Hub, a vulnerability-testing pipeline, the BMO robot and more</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
-                <li><a href="#" class="toc-card" data-goto="experience">
+                <li><a href="#contact" class="toc-card" data-goto="contact">
                     <span class="toc-num">05</span>
-                    <span class="toc-text"><span class="toc-title">Experience</span><span class="toc-desc">IBM, EQ Bank, Paul's Academy, Kumon, education and research</span></span>
-                    <span class="toc-arrow" aria-hidden="true">→</span>
-                </a></li>
-                <li><a href="#" class="toc-card" data-goto="skills">
-                    <span class="toc-num">06</span>
-                    <span class="toc-text"><span class="toc-title">Skills</span><span class="toc-desc">Languages, tools and platforms</span></span>
-                    <span class="toc-arrow" aria-hidden="true">→</span>
-                </a></li>
-                <li><a href="#" class="toc-card" data-goto="contact">
-                    <span class="toc-num">07</span>
-                    <span class="toc-text"><span class="toc-title">Contact</span><span class="toc-desc">Email, GitHub and LinkedIn</span></span>
+                    <span class="toc-text"><span class="toc-title">Contact</span><span class="toc-desc">Email, LinkedIn, GitHub and resume</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
             </ol>
         </nav>
-    </div>
 
-
-    <!-- WHY ME (co-op only) -->
-    <div id="whyme" class="page-section" style="display: none;">
-        <h2 class="section-title"><span class="animarrow">> </span> WHY ME</h2>
+        <!-- WHY WORK WITH ME: the six reasons, each pointing at evidence elsewhere on the site -->
+        <div class="exp-divider home-divider">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// WHY WORK WITH ME</span>
+            <span class="exp-divider-line"></span>
+        </div>
         <div class="pixel-box bio-box whyme-intro">
-            <p class="bio-greeting">* How I Think</p>
+            <p class="bio-greeting">* How I think</p>
             <p class="bio-text">I build things because I'm curious, and I build things to make life easier for myself and others. That's how a Raspberry Pi turned into a talking BMO, and how a vulnerability scanner turned into a pen-testing pipeline. I bring that same energy to a team.</p>
         </div>
         <div class="whyme-grid">
@@ -290,9 +299,49 @@
     <div id="goals" class="page-section" style="display: none;">
         <h2 class="section-title"><span class="animarrow">> </span> GOALS</h2>
         <div class="pixel-box bio-box goals-intro">
-            <p class="bio-greeting">* My Personal Goals</p>
-            <p class="bio-text">Three competencies, each with one academic and one workplace S.M.A.R.T. goal, set for my work term as a Modern Workplace Analyst (Sep 8 to Dec 29, 2026). The workplace goals were set with my manager.</p>
+            <p class="bio-greeting">* Goals and portfolios</p>
+            <p class="bio-text">My goals organize the rest of this site. They start with Discover Myself: four portfolios that collect what I've learned about myself and the evidence of my progress. Below them are my S.M.A.R.T. goals with progress updates, my EQ reflection and my vision as an engineer.</p>
         </div>
+
+        <!-- DISCOVER MYSELF: the four portfolios from the manual, each pointing at its evidence -->
+        <div class="exp-divider">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// GOAL: DISCOVER MYSELF</span>
+            <span class="exp-divider-line"></span>
+        </div>
+        <div class="portfolio-grid">
+            <a href="#vision" class="pixel-box portfolio-card goal-link-card">
+                <span class="whyme-num">PORTFOLIO 01</span>
+                <span class="whyme-title">Dreams &amp; Goals</span>
+                <span class="whyme-text">Why I chose Computer Science: I like making life easier for other people. My vision as an engineer explains where that's taking my career.</span>
+                <span class="toc-arrow" aria-hidden="true">→ My vision</span>
+            </a>
+            <a href="#smart-goals" class="pixel-box portfolio-card goal-link-card">
+                <span class="whyme-num">PORTFOLIO 02</span>
+                <span class="whyme-title">Interests &amp; Skills</span>
+                <span class="whyme-text">The three competencies I most wanted to build from my Undergraduate Competencies Self-Assessment, turned into S.M.A.R.T. goals with a progress update on each.</span>
+                <span class="toc-arrow" aria-hidden="true">→ S.M.A.R.T. goals</span>
+            </a>
+            <a href="#eq-reflection" class="pixel-box portfolio-card goal-link-card">
+                <span class="whyme-num">PORTFOLIO 03</span>
+                <span class="whyme-title">Values &amp; Personality</span>
+                <span class="whyme-text">My top values are contribution and quality. My EQ reflection shows how my independence helps me, and where it cost me time at work.</span>
+                <span class="toc-arrow" aria-hidden="true">→ EQ reflection</span>
+            </a>
+            <a href="#work-portfolio" class="pixel-box portfolio-card goal-link-card" data-goto="work">
+                <span class="whyme-num">PORTFOLIO 04</span>
+                <span class="whyme-title">Building Credentials</span>
+                <span class="whyme-text">The evidence: my EQ Bank work samples, my featured projects, and my Security+, AZ-900 and AI belt certificates.</span>
+                <span class="toc-arrow" aria-hidden="true">→ Work portfolio</span>
+            </a>
+        </div>
+
+        <div class="exp-divider" id="smart-goals">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// S.M.A.R.T. GOALS · WORK TERM SEP 8 – DEC 29, 2026</span>
+            <span class="exp-divider-line"></span>
+        </div>
+        <p class="goals-note">Each competency has one academic and one workplace goal; I set the workplace goals with my manager. My fall term is a full-time co-op with no courses, so I've been practising my academic goals at work, and their updates say how.</p>
         <div class="whyme-grid goals-grid">
             <div class="pixel-box goal-card">
                 <div class="color-strip bg-primary"></div>
@@ -305,7 +354,7 @@
                     <p class="whyme-text">Use a four-step method (define the problem, list knowns and unknowns, plan, test) on every programming assignment and lab, log the errors I hit and how I fixed them, and raise my assignment average by at least 10 points over my first three Fall 2026 assignments.</p>
                     <div class="goal-update">
                         <span class="goal-kind goal-update-label">// PROGRESS UPDATE · DEC 2026 · APPLIED AT WORK</span>
-                        <p class="whyme-text">I'm on a full-time co-op term this fall, so I've been building this habit at work instead of in assignments. I've learned to think problems through for myself. When I don't know something, I know how to use the right tools to find out, and who the right people are to ask.</p>
+                        <p class="whyme-text">I've learned to think problems through for myself. When I don't know something, I know how to use the right tools to find out, and who the right people are to ask.</p>
                     </div>
                 </div>
                 <div class="goal-item">
@@ -330,7 +379,7 @@
                     <p class="whyme-text">Write clear documentation (code comments, a README and a short note on design choices) for every assignment and project, get feedback on it from my TA or professor at least three times, and apply it to each next submission.</p>
                     <div class="goal-update">
                         <span class="goal-kind goal-update-label">// PROGRESS UPDATE · DEC 2026 · APPLIED AT WORK</span>
-                        <p class="whyme-text">I'm on a full-time co-op term this fall, so I've been building this habit at work instead of in assignments. I write clear documentation for every significant change I make, and I stay respectful and professional with everyone I work with.</p>
+                        <p class="whyme-text">I write clear documentation for every significant change I make, and I stay respectful and professional with everyone I work with.</p>
                     </div>
                 </div>
                 <div class="goal-item">
@@ -355,7 +404,7 @@
                     <p class="whyme-text">Attend at least four events outside my required coursework (club meetings, a hackathon, guest talks) and write a half-page reflection after each on an idea I could apply to my studies or career.</p>
                     <div class="goal-update">
                         <span class="goal-kind goal-update-label">// PROGRESS UPDATE · DEC 2026 · APPLIED AT WORK</span>
-                        <p class="whyme-text">I'm on a full-time co-op term this fall, so I've been building this habit at work instead of in assignments. I question how things work and why they were built the way they were. Doing that, I pointed out flaws in an existing design, which led to a better result in production.</p>
+                        <p class="whyme-text">I question how things work and why they were built the way they were. Doing that, I pointed out flaws in an existing design, which led to a better result in production.</p>
                     </div>
                 </div>
                 <div class="goal-item">
@@ -411,7 +460,7 @@
             </div>
             <div class="work-block">
                 <span class="goal-kind">// REFLECT</span>
-                <p class="whyme-text">Next time, I'll either set a time limit before I reach out or, if I'm stumped, not stress myself out and ask my senior. I'll also come with a short summary of what I've already tried and document it, so the question is quick to answer and I can refer back to it for future problems. This taught me that asking for help isn't a weakness; it's part of working efficiently. As a professional, I want to balance independence with using the expertise around me.</p>
+                <p class="whyme-text">Next time, I'll set a time limit before I reach out, and if I'm stumped, I'll ask the senior analyst right away instead of stressing about it. I'll also come with a short summary of what I've already tried and document it, so the question is quick to answer and I can refer back to it for future problems. This taught me that asking for help isn't a weakness; it's part of working efficiently. As a professional, I want to balance independence with using the expertise around me.</p>
             </div>
             <div class="work-block">
                 <span class="goal-kind">// COMPETENCIES</span>
@@ -429,9 +478,9 @@
             <h3 class="whyme-title">Make Life Easy</h3>
             <div class="vision-grid">
                 <div class="vision-text">
-                    <p class="whyme-text">I'm someone who likes making life easier for other people, and that's honestly why I like Computer Science. I want to be the engineer who makes technology disappear, so the people I support never have to think about it. The question someone may ask, I'm already ready to answer, the app they need is already there, and when something breaks it gets fixed ASAP without a week of back-and-forth. What sets me apart isn't knowing the newest tool. It's taking something messy, making it simple, and explaining it clearly to whoever needs it, while staying calm and professional no matter what. My vision is a workplace where technology quietly works for everyone, including people who don't think of themselves as "tech people," and where nothing gets thrown away that could have been fixed, reused or made better.</p>
-                    <p class="whyme-text">For the people I work with, that future means less time fighting with systems and more time on the work they were hired to do. For the organization, it means processes that are documented, repeatable and cheaper to run. As a future engineer, my duty to the public comes first, even before my employer (Professional Engineers Act, 1990). Sustainability means meeting today's needs without taking away from future generations, across social, environmental and economic impact. Socially, simple and well-documented systems are more accessible, because they don't punish someone for not knowing the workaround. Environmentally, a lot of IT waste comes from replacing hardware that still works. Keeping devices well managed and finding new uses for old ones keeps them out of landfills. Economically, I want to think about a system's cost over its whole life, not just the price to set it up (Engineers Canada, 2016).</p>
-                    <p class="whyme-text">This vision comes from who I already am. My top values are contribution and quality: I want my work to matter, and I want it done properly. Emotional intelligence has four domains: self-awareness, self-management, social awareness and relationship management, and my co-op as a Modern Workplace Analyst at EQ Bank put them into practice. By asking why certain processes were done the way they were, I cut down the time many of them took, which is achievement orientation. I also became someone people escalate problems to. They're usually already frustrated, so empathy and emotional self-control matter as much as the fix. To me, being professional no matter what means staying calm, listening first and explaining what I changed in plain language. If my employer's interests ever conflicted with the public good, my value of quality would guide me to raise it early instead of staying quiet. My growth area is still managing my own workload, since I tend to take on everything. Building systems that don't depend on me being available at all hours is better for everyone.</p>
+                    <p class="whyme-text">I'm someone who likes making life easier for other people, and that's honestly why I like Computer Science. I want to be the engineer who makes technology disappear, so the people I support never have to think about it. When someone has a question, I'm ready to answer it; the app they need is already there; and when something breaks, it gets fixed quickly without a week of back-and-forth. What sets me apart isn't knowing the newest tool. It's taking something messy, making it simple, and explaining it clearly to whoever needs it, while staying calm and professional no matter what. My vision is a workplace where technology quietly works for everyone, including people who don't think of themselves as "tech people," and where nothing gets thrown away that could have been fixed, reused or made better.</p>
+                    <p class="whyme-text">For the people I work with, that future means less time fighting with systems and more time on the work they were hired to do. For the organization, it means processes that are documented, repeatable and cheaper to run. As a future engineer, my duty to the public comes first, even before my employer (R.R.O. 1990, Reg. 941, s. 77). Sustainability means meeting today's needs without taking away from future generations, across social, environmental and economic impact. Socially, simple and well-documented systems are more accessible, because they don't punish someone for not knowing the workaround. Environmentally, a lot of IT waste comes from replacing hardware that still works. Keeping devices well managed and finding new uses for old ones keeps them out of landfills. Economically, I want to think about a system's cost over its whole life, not just the price to set it up (Engineers Canada, 2016).</p>
+                    <p class="whyme-text">This vision comes from who I already am. My top values are contribution and quality: I want my work to matter, and I want it done properly. Emotional intelligence has four domains (self-awareness, self-management, social awareness and relationship management), and my co-op as a Modern Workplace Analyst at EQ Bank put all four into practice. By asking why certain processes were done the way they were, I cut down the time many of them took, which is achievement orientation. I also became someone people escalate problems to. They're usually already frustrated, so empathy and emotional self-control matter as much as the fix. To me, being professional no matter what means staying calm, listening first and explaining what I changed in plain language. If my employer's interests ever conflicted with the public good, my value of quality would guide me to raise it early instead of staying quiet. My growth area is still managing my own workload, since I tend to take on everything. Building systems that don't depend on me being available at all hours is better for everyone.</p>
                 </div>
                 <figure class="vision-photo">
                     <img src="/work-portfolio-images/vision-raspberry-pi.jpg" alt="Kyle soldering a small screen onto a Raspberry Pi robot" loading="lazy">
@@ -448,8 +497,8 @@
             </div>
             <div class="work-block">
                 <span class="goal-kind">// REFERENCES</span>
-                <p class="vision-refs">Engineers Canada. (2016). <i>National guideline on sustainable development and environmental stewardship for professional engineers.</i></p>
-                <p class="vision-refs">Professional Engineers Act, R.R.O. 1990, Reg. 941, s. 77.</p>
+                <p class="vision-refs">Engineers Canada. (2016). <i>National guideline on sustainable development and environmental stewardship for professional engineers</i>. <a href="https://engineerscanada.ca/national-guideline-on-sustainable-development-and-environmental-stewardship-for-professional-engineers" target="_blank" rel="noopener noreferrer" class="goal-link">https://engineerscanada.ca/national-guideline-on-sustainable-development-and-environmental-stewardship-for-professional-engineers</a></p>
+                <p class="vision-refs">General, R.R.O. 1990, Reg. 941, s. 77 (Professional Engineers Act, R.S.O. 1990, c. P.28). <a href="https://www.ontario.ca/laws/regulation/900941" target="_blank" rel="noopener noreferrer" class="goal-link">https://www.ontario.ca/laws/regulation/900941</a></p>
             </div>
         </div>
     </div>
@@ -459,6 +508,7 @@
          needs supervisor approval before it goes live. -->
     <div id="work" class="page-section" style="display: none;">
         <h2 class="section-title"><span class="animarrow">> </span> WORK PORTFOLIO</h2>
+        <p class="goals-note">Work samples from my first co-op term. For each one: what I did, the result, what I learned, how it connects to my goals and which competencies it shows. Samples are described without internal data, ticket numbers or code.</p>
 
         <!-- Biggest impact first (Peer Review 2): what an employer should see in 5 seconds -->
         <div class="pixel-box impact-box">
@@ -481,7 +531,8 @@
                 </div>
                 <!-- Photo: my first week, on EQ Bank's fall intern welcome screen -->
                 <figure class="work-intro-photo">
-                    <img src="/work-portfolio-images/WorkingAtEQBank.JPG" alt="Kyle at EQ Bank, pointing to his name on the 2026 Fall Interns welcome screen" loading="lazy">
+                    <img src="/work-portfolio-images/WorkingAtEQBank-names-blurred.jpg" alt="Kyle at EQ Bank, pointing to his name on the 2026 Fall Interns welcome screen (other interns' names blurred)" loading="lazy">
+                    <figcaption>My first week, on EQ Bank's fall intern welcome screen. Other interns' names are blurred.</figcaption>
                 </figure>
             </div>
         </div>
@@ -569,11 +620,11 @@
             <div class="work-block">
                 <span class="goal-kind">// RESULT</span>
                 <p class="whyme-text">Earned the White, Blue and Black Belt certificates in three months, then put them to work. I built agents and automated workflows for my team and the teams around us that made their work at least 15% faster.</p>
-                <p class="whyme-text work-example">One example: a ServiceNow incident agent that sends a Microsoft Teams message every time a new incident is created, so tickets get picked up before their SLA expires. My manager and team were very happy with it.</p>
+                <p class="whyme-text work-example">One example: a ServiceNow incident agent that sends a Microsoft Teams message every time a new incident is created, so tickets get picked up before their SLA expires. My manager and team gave it positive feedback.</p>
             </div>
             <div class="work-block">
                 <span class="goal-kind">// WHAT I LEARNED</span>
-                <p class="whyme-text">The fundamentals of Microsoft 365 Copilot and GitHub Copilot, how AI agents and harnesses work, and how to turn that into tools that save real people real time, instead of just knowing how the tools work.</p>
+                <p class="whyme-text">The fundamentals of Microsoft 365 Copilot and GitHub Copilot, how AI agents and the frameworks around them work, and how to turn that into tools that save real people real time, instead of just knowing how the tools work.</p>
             </div>
             <div class="work-block">
                 <span class="goal-kind">// HOW THIS CONNECTS TO MY GOALS</span>
@@ -589,13 +640,13 @@
             </div>
         </div>
 
-        <!-- TODO(Kyle): optional third work sample -->
     </div>
 
     <div id="projects" class="page-section" style="display: none;">
         <div class="sec"> 
         <h2 class="section-title"><span class="animarrow">> </span>  PROJECTS</h2>
         </div>
+        <p class="goals-note" id="projects-intro">Projects from my courses, a hackathon and my own time. The three featured projects each have my role, a reflection and competency tags; the shorter entries below have a caption saying why each one is here.</p>
         <!-- FEATURED PROJECTS (co-op): role, artifact, competency tags.
              Hidden while a project detail view from the grid is open. -->
         <div id="featured-projects">
@@ -617,7 +668,6 @@
                 </div>
                 <div class="work-block">
                     <span class="goal-kind">// WHAT I LEARNED</span>
-                    <!-- TODO(Kyle): check this is in your words -->
                     <p class="whyme-text">Leading a team is mostly about keeping everyone unblocked and on the same page. Short stand-ups and a clear sprint board did more for our schedule than any single feature, and that same habit of planning and communicating early is what I now use at EQ Bank.</p>
                 </div>
                 <div class="work-block">
@@ -655,7 +705,6 @@
                 </div>
                 <div class="work-block">
                     <span class="goal-kind">// WHAT I LEARNED</span>
-                    <!-- TODO(Kyle): check this is in your words -->
                     <p class="whyme-text">A scanner's list of CVEs isn't the answer on its own. Many findings turned out to be false positives, so testing each one before reporting it mattered more than the scan itself. I also learned that a security report is only useful if the person reading it, technical or not, knows what to fix first.</p>
                 </div>
                 <div class="work-block">
@@ -664,7 +713,6 @@
                 </div>
                 <div class="work-block critique-block">
                     <span class="goal-kind">// CRITIQUE</span>
-                    <!-- TODO(Kyle): critique drafted for you; make sure it is honest and in your words -->
 <p class="whyme-text"><span class="crit-k">What worked:</span> Automatically testing each CVE with Metasploit cut out false positives, so the report only flags risks that are real.</p>
 <p class="whyme-text"><span class="crit-k">What I'd do differently:</span> I only tested a small homelab that I set up myself. Next time I'd add authenticated scans and try it on a larger, messier network, because real environments are rarely that clean.</p>
 <p class="whyme-text"><span class="crit-k">What it taught me about myself:</span> I don't like trusting a tool's output without proving it. That instinct to verify before I report is the security mindset I want to bring to every job.</p>
@@ -682,14 +730,70 @@
                     </ul>
                 </div>
             </div>
+            <!-- Featured project 03: hobby project that is the clearest picture of my vision -->
+            <div class="pixel-box work-card">
+                <div class="color-strip bg-blue"></div>
+                <p class="whyme-num">FEATURED PROJECT 03 · PERSONAL PROJECT · HARDWARE</p>
+                <h3 class="whyme-title">Interactive BMO Bot: A Raspberry Pi Assistant for My Mom</h3>
+                <div class="vision-grid project-media-grid">
+                    <div>
+                        <div class="work-block">
+                            <span class="goal-kind">// WHAT IT IS</span>
+                            <p class="whyme-text">A real-life, 3D-printed BMO built around a Raspberry Pi. It listens for voice commands and answers with the weather, live TTC bus arrival times and the week's work schedule.</p>
+                        </div>
+                        <div class="work-block">
+                            <span class="goal-kind">// MY ROLE</span>
+                            <p class="whyme-text">Solo project. I assembled the hardware and wrote the Python software: offline speech recognition with Vosk, speech output with Piper, and the weather, TTC and Google Calendar integrations.</p>
+                        </div>
+                        <div class="work-block">
+                            <span class="goal-kind">// RESULT</span>
+                            <p class="whyme-text">My mom kept asking me what the weather was and when her bus was coming. Now she asks the robot instead.</p>
+                        </div>
+                    </div>
+                    <figure class="vision-photo">
+                        <img src="/work-portfolio-images/vision-raspberry-pi.jpg" alt="Kyle soldering a small screen onto the Raspberry Pi robot" loading="lazy">
+                        <figcaption>Building the BMO bot: soldering its screen onto the Raspberry Pi.</figcaption>
+                    </figure>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// WHAT I LEARNED</span>
+                    <p class="whyme-text">Good engineering starts with noticing what's a hassle for someone. The technology mattered less than making it simple and affordable enough that my mom never has to think about how it works.</p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// HOW THIS CONNECTS TO MY GOALS</span>
+                    <p class="whyme-text">This robot is my vision as an engineer, "make life easy," in one box. It's also my Curiosity &amp; Imagination competency outside work: I explored hardware and voice tools I'd never used to solve an everyday problem. <a href="#vision" class="goal-link">Read my vision ↗</a></p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// ARTIFACT</span>
+                    <p class="whyme-text"><a href="https://github.com/kyconf/bmo-os-mini" target="_blank" rel="noopener noreferrer" class="goal-link">View the source code on GitHub ↗</a></p>
+                </div>
+                <div class="work-block">
+                    <span class="goal-kind">// COMPETENCIES</span>
+                    <ul class="competency-list">
+                        <li><span class="tag">design</span> I designed the whole system around one user's daily routine, from the voice commands to the data each answer needs.</li>
+                        <li><span class="tag">impact on society &amp; the environment</span> It shows how simple, low-cost hardware can make technology accessible to someone who doesn't think of herself as a "tech person."</li>
+                    </ul>
+                </div>
+            </div>
             <p class="stat-header featured-more">// MORE PROJECTS</p>
+            <p class="goals-note">Shorter entries. Click a card for details and a video where there is one.</p>
         </div>
         <div id="projects-grid" class="grid-container">
             </div>
     </div>
 
-    <div id="experience" class="page-section" style="display: none;">
-        <h2 class="section-title"><span class="animarrow">> </span> EXPERIENCE</h2>
+    <!-- CAREER: experience, education, resume, skills, research -->
+    <div id="career" class="page-section" style="display: none;">
+        <h2 class="section-title"><span class="animarrow">> </span> CAREER</h2>
+        <div class="pixel-box bio-box goals-intro">
+            <p class="bio-greeting">* My career record</p>
+            <p class="bio-text">My co-op, internship and paid work, newest first, followed by my education, resume, skills and published research. Each role lists what I did, the tools I used and a key result.</p>
+        </div>
+        <div class="exp-divider">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// EXPERIENCE</span>
+            <span class="exp-divider-line"></span>
+        </div>
 
         <div class="exp-timeline">
             <!-- Incoming: amber node + INCOMING chip -->
@@ -711,7 +815,7 @@
                         <span class="exp-meta-item"><span class="exp-meta-v">Jan 2027 – Apr 2027</span></span>
                     </div>
                     <ul class="exp-desc">
-                        <li>Build multistep Copilot Studio agentic workflows for different departments and clients, presenting demos and workshops to stakeholders.</li>
+                        <li>Incoming role. I will build multistep Copilot Studio agentic workflows for different departments and clients, presenting demos and workshops to stakeholders.</li>
                         <li>Prototype and ground AI solutions in Microsoft Foundry (Azure AI Foundry), turning client business requirements into declarative and custom agents.</li>
                         <li>Configure Azure Key Vault for secure storage of secrets, keys and certificates used by agent integrations.</li>
                         <li>Extend Microsoft 365 Copilot with Graph connectors and plugins, automate with Power Automate and Dataverse, and support governance via Agent 365 and DLP.</li>
@@ -748,13 +852,45 @@
                         <li>Present proofs of concept and work across Infrastructure &amp; Operations, partnering with CloudOps and DevOps to take applications through deployment, testing and the full lifecycle.</li>
                         <li>Manage Azure Virtual Desktop golden image patching and deployment, supporting the move from persistent to pooled AVDs through Nerdio and Azure.</li>
                         <li>Secure a co-managed Windows 11 fleet with Intune compliance, Entra ID conditional access and Defender, and deploy applications through Intune.</li>
-                        <li>Cut misfiled tickets and manual triage company-wide by building a ServiceNow agent orchestrated through Power Automate and Copilot Studio.</li>
+                        <li>Cut misfiled tickets and manual triage company-wide by building a ServiceNow agent in Python, Flask and Playwright, orchestrated through Power Automate and Copilot Studio.</li>
                     </ul>
                     <div class="tag-container">
                         <span class="tag">microsoft intune</span>
                         <span class="tag">azure virtual desktop</span>
                         <span class="tag">entra id</span>
                         <span class="tag">copilot studio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Freelance role (from resume): green node -->
+            <div class="exp-item">
+                <div class="exp-node">
+                    <span class="exp-node-dot exp-node-dot--green"></span>
+                </div>
+                <div class="pixel-box exp-card exp-card--green">
+                    <div class="color-strip bg-primary"></div>
+                    <div class="exp-card-top">
+                        <div class="exp-heading">
+                            <p class="exp-role">Full-Stack Developer (Remote Freelance)</p>
+                            <p class="exp-company">Beyond Education Academy</p>
+                        </div>
+                    </div>
+                    <div class="exp-meta">
+                        <span class="exp-status exp-status--green exp-status--past">// FREELANCE</span>
+                        <span class="exp-meta-item"><span class="exp-meta-v">Mar 2025 – Present</span></span>
+                    </div>
+                    <ul class="exp-desc">
+                        <li>Built a full-stack SAT, AP and IB test simulator with Next.js, React and Tailwind, used by 200+ students.</li>
+                        <li>Integrated Supabase Auth and PostgreSQL for real-time answer syncing, timers and cross-device session resumption.</li>
+                        <li>Cut response time from 30 seconds to 5 with server-side rendering, leaner queries and a smaller client bundle.</li>
+                        <li>Built SQL reports on domain mastery and accuracy that supported score gains of up to 400 points in 90 days.</li>
+                    </ul>
+                    <div class="tag-container">
+                        <span class="tag">next.js</span>
+                        <span class="tag">supabase</span>
+                        <span class="tag">postgresql</span>
+                        <span class="tag">tailwind</span>
                     </div>
                 </div>
             </div>
@@ -841,7 +977,7 @@
                 <div class="color-strip bg-secondary"></div>
                 <p class="exp-role">High School Diploma</p>
                 <p class="exp-company">De La Salle Santiago Zobel School · Philippines</p>
-                <p class="whyme-text">Where I co-authored my published research paper on amalgamate plywood. I moved to Canada in 2023 to study at York.</p>
+                <p class="whyme-text">Where I co-authored my published research paper on amalgamate plywood (below). I moved to Canada in 2023 to study at York.</p>
             </div>
             <div class="pixel-box edu-card">
                 <div class="color-strip bg-accent"></div>
@@ -850,6 +986,52 @@
                 <p class="whyme-text">EQ Bank AI Centre of Enablement: White, Blue and Black Belt (2026).</p>
             </div>
         </div>
+
+        <!-- RESUME -->
+        <div class="exp-divider">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// RESUME</span>
+            <span class="exp-divider-line"></span>
+        </div>
+        <div class="pixel-box resume-box">
+            <div class="color-strip bg-secondary"></div>
+            <div class="resume-box-inner">
+                <div>
+                    <p class="exp-role">Kyle Fernandez: Resume</p>
+                    <p class="whyme-text">One page, updated December 2026 with my EQ Bank co-op term, my incoming IBM role and my AZ-900 certification.</p>
+                </div>
+                <div class="resume-actions">
+                    <a href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" class="resume-btn">VIEW RESUME (PDF)</a>
+                    <a href="/RESUME.pdf" download="Kyle_Fernandez_Resume.pdf" class="resume-btn">DOWNLOAD</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SKILLS: workplace tools first (evidenced on this site), then the shared skill bars -->
+        <div class="exp-divider">
+            <span class="exp-divider-line"></span>
+            <span class="exp-divider-label">// SKILLS</span>
+            <span class="exp-divider-line"></span>
+        </div>
+        <div class="pixel-box skills-tags-box">
+            <p class="stat-header">[ MICROSOFT 365, CLOUD &amp; SECURITY ]</p>
+            <p class="whyme-text">Tools I use day to day at EQ Bank and in my security projects.</p>
+            <div class="tag-container">
+                <span class="tag">microsoft intune</span>
+                <span class="tag">entra id</span>
+                <span class="tag">conditional access</span>
+                <span class="tag">microsoft defender</span>
+                <span class="tag">azure virtual desktop</span>
+                <span class="tag">azure key vault</span>
+                <span class="tag">copilot studio</span>
+                <span class="tag">power automate</span>
+                <span class="tag">servicenow</span>
+                <span class="tag">powershell</span>
+                <span class="tag">nmap</span>
+                <span class="tag">metasploit</span>
+            </div>
+        </div>
+        <div id="skills-container"></div>
 
         <div class="exp-divider">
             <span class="exp-divider-line"></span>
@@ -903,33 +1085,29 @@
         </div>
     </div>
 
-    <div id="skills" class="page-section" style="display: none;">
-    <h2 class="section-title"><span class="animarrow">> </span> SKILLS</h2>
-    <div id="skills-container"></div>
-</div>
-
     <div id="contact" class="page-section" style="display: none;">
         <h2 class="section-title"><span class="animarrow">> </span> CONTACT</h2>
         <div class="pixel-box contact-blurb">
-            <p>whether it's a project, a collab, or just saying hi —</p>
-            <p>feel free to reach out through any of the links below.</p>
+            <p>I'm open to co-op, internship and project opportunities.</p>
+            <p>Email is the fastest way to reach me. You can also connect on LinkedIn or see my code on GitHub.</p>
         </div>
         <form class="pixel-box contact-form" action="mailto:keycolinf@gmail.com" method="POST" enctype="text/plain">
             <div class="contact-form-row">
                 <div class="contact-field">
-                    <label class="contact-field-label">// NAME</label>
-                    <input type="text" name="name" class="contact-input" placeholder="your name" required>
+                    <label class="contact-field-label" for="cf-name">// NAME</label>
+                    <input type="text" name="name" id="cf-name" class="contact-input" placeholder="your name" required>
                 </div>
                 <div class="contact-field">
-                    <label class="contact-field-label">// EMAIL</label>
-                    <input type="email" name="email" class="contact-input" placeholder="your@email.com" required>
+                    <label class="contact-field-label" for="cf-email">// EMAIL</label>
+                    <input type="email" name="email" id="cf-email" class="contact-input" placeholder="your@email.com" required>
                 </div>
             </div>
             <div class="contact-field">
-                <label class="contact-field-label">// MESSAGE</label>
-                <textarea name="message" class="contact-input contact-textarea" placeholder="what's on your mind?" rows="4" required></textarea>
+                <label class="contact-field-label" for="cf-msg">// MESSAGE</label>
+                <textarea name="message" id="cf-msg" class="contact-input contact-textarea" placeholder="what's on your mind?" rows="4" required></textarea>
             </div>
             <button type="submit" class="contact-submit">[ SEND MESSAGE ]</button>
+            <p class="contact-form-note">Sending opens your email app with the message filled in.</p>
         </form>
 
         <div class="contact-cards">
@@ -948,10 +1126,10 @@
                 <span class="contact-label">LINKEDIN</span>
                 <span class="contact-value">linkedin.com/in/kyconf</span>
             </a>
-            <a href="https://www.instagram.com/ky_co_nf/" target="_blank" rel="noopener noreferrer" class="contact-card">
-                <span class="contact-icon">[ <svg fill="#4ade80" width="16px" height="16px" viewBox="0 0 32 32" id="Camada_1" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" stroke="#4ade80" style="vertical-align: middle; position: relative; top: -1px;"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M22.3,8.4c-0.8,0-1.4,0.6-1.4,1.4c0,0.8,0.6,1.4,1.4,1.4c0.8,0,1.4-0.6,1.4-1.4C23.7,9,23.1,8.4,22.3,8.4z"></path> <path d="M16,10.2c-3.3,0-5.9,2.7-5.9,5.9s2.7,5.9,5.9,5.9s5.9-2.7,5.9-5.9S19.3,10.2,16,10.2z M16,19.9c-2.1,0-3.8-1.7-3.8-3.8 c0-2.1,1.7-3.8,3.8-3.8c2.1,0,3.8,1.7,3.8,3.8C19.8,18.2,18.1,19.9,16,19.9z"></path> <path d="M20.8,4h-9.5C7.2,4,4,7.2,4,11.2v9.5c0,4,3.2,7.2,7.2,7.2h9.5c4,0,7.2-3.2,7.2-7.2v-9.5C28,7.2,24.8,4,20.8,4z M25.7,20.8 c0,2.7-2.2,5-5,5h-9.5c-2.7,0-5-2.2-5-5v-9.5c0-2.7,2.2-5,5-5h9.5c2.7,0,5,2.2,5,5V20.8z"></path> </g> </g></svg> ]</span>
-                <span class="contact-label">INSTAGRAM</span>
-                <span class="contact-value">@ky_co_nf</span>
+            <a href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <span class="contact-icon">[ ▤ ]</span>
+                <span class="contact-label">RESUME</span>
+                <span class="contact-value">view or download (PDF)</span>
             </a>
         </div>
     </div>
@@ -970,7 +1148,7 @@
   <div class="footer-line"></div>
 
   <p>© 2026 Kyle Fernandez · <a href="mailto:keycolinf@gmail.com" class="footer-email">keycolinf@gmail.com</a></p>
-  <p class="footer-updated">Last updated: December 4, 2026</p>
+  <p class="footer-updated">Last updated: December 11, 2026</p>
 
   <div class="social-links">
     <a href="https://github.com/kyconf" target="_blank" rel="noopener noreferrer">
@@ -979,6 +1157,10 @@
 
     <a href="https://www.linkedin.com/in/kyconf/" target="_blank" rel="noopener noreferrer">
       [LINKEDIN]
+    </a>
+
+    <a href="#home" data-goto="about">
+      [HOME]
     </a>
   </div>
 </footer>
@@ -994,7 +1176,22 @@
 
 <div class="stars" id="stars"></div>
 <script src="/2d-website/script.js"></script>
-<script src="/2d-website/index.js"></script>
+<script>
+// Background stars (the only part of the shared index.js this page uses)
+(function () {
+  var stars = document.getElementById('stars');
+  var colors = ['#2a2f5a', '#3a3f6a', '#1a2040', '#1a8a6a'];
+  for (var i = 0; i < 80; i++) {
+    var st = document.createElement('div');
+    st.className = 'star';
+    st.style.left = (Math.random() * 100) + '%';
+    st.style.top = (Math.random() * 90) + '%';
+    st.style.background = colors[Math.floor(Math.random() * colors.length)];
+    st.style.animationDelay = (Math.random() * 3) + 's';
+    stars.appendChild(st);
+  }
+})();
+</script>
 
 <style>
 /* HD image stays in flow — sets container height */
@@ -1067,27 +1264,111 @@
 })();
 </script>
 <script>
-// [data-goto] links (table of contents) open that tab like a nav click
-document.querySelectorAll('[data-goto]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector('.nav-item[data-target="' + a.dataset.goto + '"]').click();
+// ---- In-page navigation for the co-op ePortfolio ----
+(function () {
+    // Open a tab exactly like clicking it in the menu
+    function openTab(id) {
+        var tab = document.querySelector('.nav-item[data-target="' + id + '"]');
+        if (tab) tab.click();
+    }
+    // Scroll the content area to an element after its tab is showing
+    function scrollToEl(el) {
+        setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+    }
+
+    // [data-goto] links (table of contents, footer, portfolio cards) open that tab at the top
+    document.querySelectorAll('[data-goto]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            openTab(a.dataset.goto);
+            document.querySelector('.content-section').scrollTop = 0;
+        });
     });
-});
-// In-page .goal-link anchors (href="#ai-belts") jump to the WORK tab, then scroll to that card.
-// Only links starting with "#": external ones (GitHub) must open normally.
-document.querySelectorAll('a.goal-link[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector('.nav-item[data-target="work"]').click();
-        setTimeout(function () {
-            document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
+
+    // "#something" links inside the page: open whichever tab holds the target, then scroll to it
+    document.querySelectorAll('a.goal-link[href^="#"], a.goal-link-card[href^="#"]:not([data-goto])').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            var section = target.closest('.page-section');
+            if (section) openTab(section.id);
+            scrollToEl(target);
+        });
+    });
+
+    // The name at the top goes to Home here (on the public page it offers the 3D room).
+    // Cloning the element drops the shared script's "leave the 2D site?" handlers.
+    var name = document.getElementById('myName');
+    if (name) {
+        var fresh = name.cloneNode(true);
+        fresh.setAttribute('aria-label', 'Go to the Home page');
+        fresh.setAttribute('title', 'Home');
+        name.parentNode.replaceChild(fresh, name);
+        function goHome(e) { e.preventDefault(); openTab('about'); document.querySelector('.content-section').scrollTop = 0; }
+        fresh.addEventListener('click', goHome);
+        fresh.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') goHome(e); });
+    }
+
+    // Career holds the skill bars, which the shared script only draws for a "skills" tab
+    var careerTab = document.querySelector('.nav-item[data-target="career"]');
+    var skillsDrawn = false;
+    if (careerTab) careerTab.addEventListener('click', function () {
+        if (typeof renderSkills !== 'function') return;
+        if (!skillsDrawn) { renderSkills(); skillsDrawn = true; }
+        if (typeof animateAllSkills === 'function') animateAllSkills();
+    });
+
+    // Open the tab named in the address (e.g. /2d-website/co-op#goals), so every page has a shareable link
+    var map = { home: 'about', career: 'career', goals: 'goals', 'work-portfolio': 'work', projects: 'projects', contact: 'contact' };
+    function fromHash() {
+        var h = location.hash.replace('#', '');
+        if (map[h]) { openTab(map[h]); return; }
+        var el = h && document.getElementById(h);
+        if (el && el.closest('.page-section')) { openTab(el.closest('.page-section').id); scrollToEl(el); }
+    }
+    // Keep the address in sync with the open tab
+    document.querySelectorAll('.nav-item').forEach(function (t) {
+        t.addEventListener('click', function () {
+            var key = Object.keys(map).find(function (k) { return map[k] === t.dataset.target; });
+            if (key && history.replaceState) history.replaceState(null, '', '#' + key);
+        });
+    });
+    window.addEventListener('load', fromHash);
+    // Back/forward or a pasted #link while the page is open
+    window.addEventListener('hashchange', fromHash);
+})();
+</script>
+<script>
+// "More projects" grid (built by the shared script): skip the three featured projects and give
+// each remaining card a caption and a competency tag saying why it's in this portfolio.
+document.addEventListener('DOMContentLoaded', function () {
+    var notes = {
+        'asl sign language interpreter': ['use of engineering tools', 'Built in a 24-hour hackathon (UNHack, Dec 2024): a real-time sign classifier using MediaPipe and OpenCV hand tracking with a Keras model.'],
+        '3-d portfolio': ['design', 'This site. I modelled the 3D room in Blender and built both the 3D and 2D versions with three.js and Vite.'],
+        'beyond education sat simulator': ['impact on society & the environment', 'Freelance work for Beyond Education Academy, used by 200+ students to practise for the SAT.'],
+        'ml-automation-classifier & transcriber': ['problem analysis', 'Built at Paul\'s Academy: it cut a 3-hour exam-preparation workflow to under 5 minutes.']
+    };
+    var featured = ['interactive bmo bot', 'yorku event hub', 'automated vulnerability assessment & pen testing'];
+    document.querySelectorAll('#projects-grid .pixel-card').forEach(function (card) {
+        var title = card.querySelector('.project-title').textContent.trim().toLowerCase();
+        if (featured.indexOf(title) !== -1) { card.remove(); return; }
+        var n = notes[title];
+        if (!n) return;
+        var why = document.createElement('p');
+        why.className = 'grid-why';
+        why.textContent = n[1];
+        var tag = document.createElement('span');
+        tag.className = 'tag tag-competency';
+        tag.textContent = n[0];
+        var tags = card.querySelector('.tag-container');
+        card.insertBefore(why, tags);
+        tags.insertBefore(tag, tags.firstChild);
     });
 });
 </script>
 <script>
-// Certificates: thumbnail -> full-size lightbox; About quest -> WORK tab
+// Certificates: thumbnail -> full-size lightbox
 (function () {
     var modal = document.getElementById('certModal');
     var img = document.getElementById('certModalImg');
@@ -1117,15 +1398,6 @@ document.querySelectorAll('a.goal-link[href^="#"]').forEach(function (a) {
         if (e.key === 'Escape' && !modal.hidden) close();
     });
 
-    // About page link: switch to the WORK tab, then scroll to the belts card
-    var link = document.getElementById('beltsQuestLink');
-    if (link) link.addEventListener('click', function (e) {
-        e.preventDefault();
-        document.querySelector('.nav-item[data-target="work"]').click();
-        setTimeout(function () {
-            document.getElementById('ai-belts').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 100);
-    });
 })();
 </script>
 <script>
