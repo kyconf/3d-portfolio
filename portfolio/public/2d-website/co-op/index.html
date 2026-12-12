@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/2d-website/externals.css?v=20261129">
 <!-- Co-op-only styles, loaded after the shared sheet -->
-<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261211">
+<link rel="stylesheet" href="/2d-website/co-op/co-op.css?v=20261211b">
 <link rel="icon" type="image/png" href="/bmoicon2.png">
 </head>
 <body>
@@ -66,7 +66,7 @@
 </div>
 <div class="nav-container">
     <nav class="nav-bar" aria-label="Main menu">
-        <a class="nav-item active" data-target="about" href="#home">HOME</a>
+        <a class="nav-item active" data-target="about" href="#about-me">ABOUT ME</a>
         <a class="nav-item" data-target="career" href="#career">CAREER</a>
         <a class="nav-item" data-target="goals" href="#goals">GOALS</a>
         <a class="nav-item" data-target="work" href="#work-portfolio">WORK PORTFOLIO</a>
@@ -78,16 +78,9 @@
 
 
 <main class="content-section">
-    <!-- HOME / ABOUT ME -->
+    <!-- ABOUT ME (landing page) -->
     <div id="about" class="page-section">
-        <h2 class="section-title"><span class="animarrow">>    </span>HOME: ABOUT ME</h2>
-
-        <!-- Purpose statement: who I am, who this site is for, what's inside -->
-        <div class="pixel-box purpose-box">
-            <div class="color-strip bg-primary"></div>
-            <p class="bio-greeting">* About this ePortfolio</p>
-            <p class="purpose-text">I'm Kyle Fernandez, a Computer Science student at York University's Lassonde School of Engineering and a Modern Workplace Analyst co-op intern at EQ Bank. This ePortfolio is for co-op employers, recruiters and my COOP 2100 reviewers. You'll find my career history and resume, my S.M.A.R.T. goals and progress, samples from my co-op and my own projects, each with a reflection on what I learned and how it connects to my goals.</p>
-        </div>
+        <h2 class="section-title"><span class="animarrow">>    </span>ABOUT ME</h2>
 
         <div class="about-grid">
 
@@ -120,8 +113,8 @@
             <div class="about-right">
                 <div class="pixel-box bio-box about-bio">
                     <p class="bio-greeting">* Hi, I'm Kyle</p>
-                    <p class="bio-text">I'm a BSc Specialized Honours Computer Science student at York University, graduating in June 2028. This fall I'm on my first co-op term as a Modern Workplace Analyst Intern at EQ Bank, where I manage endpoints and build AI agents that speed up my team's work. In January 2027 I start as a Microsoft 365 Copilot Consultant intern at IBM. Outside work, I build things that make life easier, from a Raspberry Pi robot for my mom to a vulnerability-scanning pipeline for my homelab.</p>
-                    <p class="about-purpose"><span class="crit-k">Career goal:</span> to become the engineer who makes technology disappear for the people who use it, by building secure, well-documented workplace systems and AI tools that just work. <a href="#vision" class="goal-link">Read my vision as an engineer ↗</a></p>
+                    <p class="bio-text">I'm a BSc Specialized Honours Computer Science student at York University, graduating in June 2028. Currently, I work as a Modern Workplace Analyst at EQ Bank, where I manage endpoints, vulnerabilities and policies. In January 2027 I start as a Microsoft 365 Copilot Consultant intern at IBM. Outside work, I build things to make life easier for myself and for others. <a href="#projects" class="goal-link" data-goto="projects">Check out my projects!</a></p>
+                    <p class="about-purpose"><span class="crit-k">Career goal:</span> to make life better and easier for the people around me. <a href="#vision" class="goal-link">Read my vision as an engineer ↗</a></p>
                     <p class="about-quote"><i>"When you're curious, you find plenty of interesting things to do." (Walt Disney)</i></p>
                     <div class="tag-container">
                         <span class="tag">cybersecurity</span>
@@ -181,13 +174,15 @@
 
         </div>
 
-        <!-- Table of contents: one descriptive link per page -->
-        <nav class="pixel-box site-toc" aria-label="Table of contents">
+        <!-- About this ePortfolio: purpose statement + table of contents -->
+        <nav class="pixel-box site-toc" aria-label="About this ePortfolio and table of contents">
+            <p class="bio-greeting">* About this ePortfolio</p>
+            <p class="purpose-text toc-purpose">I'm Kyle Fernandez, a Computer Science student at York University's Lassonde School of Engineering and a Modern Workplace Analyst co-op intern at EQ Bank. This ePortfolio is for co-op employers, recruiters and my COOP 2100 reviewers. You'll find my career history and resume, my S.M.A.R.T. goals and progress, samples from my co-op and my own projects, each with a reflection on what I learned and how it connects to my goals.</p>
             <p class="stat-header">☰ TABLE OF CONTENTS</p>
             <ol class="toc-list">
                 <li><a href="#career" class="toc-card" data-goto="career">
                     <span class="toc-num">01</span>
-                    <span class="toc-text"><span class="toc-title">Career</span><span class="toc-desc">Experience at IBM, EQ Bank and three other roles, plus education, resume, skills and research</span></span>
+                    <span class="toc-text"><span class="toc-title">Career</span><span class="toc-desc">Experience at IBM, EQ Bank, Paul's Academy and Kumon, plus education, resume, skills and research</span></span>
                     <span class="toc-arrow" aria-hidden="true">→</span>
                 </a></li>
                 <li><a href="#goals" class="toc-card" data-goto="goals">
@@ -389,7 +384,7 @@
                     <p class="whyme-text">Write and publish three plain-language user guides for Microsoft 365 tools my team supports, collect feedback from my manager and at least five end users on each, and revise until each is rated 4/5 or higher for clarity.</p>
                     <div class="goal-update">
                         <span class="goal-kind goal-update-label">// PROGRESS UPDATE · NOV 2026</span>
-                        <p class="whyme-text">I write my questions down on a list and ask them all at once instead of one at a time. Before an important conversation, I think through what I'm going to say and rehearse it so it comes across clearly.</p>
+                        <p class="whyme-text">I've made it a habit to batch my questions so I ask them together instead of interrupting someone each time. I've also made it a habit to think through my line of thought before I go to someone, so what I'm asking is clear.</p>
                     </div>
                 </div>
             </div>
@@ -863,38 +858,6 @@
                 </div>
             </div>
 
-            <!-- Freelance role (from resume): green node -->
-            <div class="exp-item">
-                <div class="exp-node">
-                    <span class="exp-node-dot exp-node-dot--green"></span>
-                </div>
-                <div class="pixel-box exp-card exp-card--green">
-                    <div class="color-strip bg-primary"></div>
-                    <div class="exp-card-top">
-                        <div class="exp-heading">
-                            <p class="exp-role">Full-Stack Developer (Remote Freelance)</p>
-                            <p class="exp-company">Beyond Education Academy</p>
-                        </div>
-                    </div>
-                    <div class="exp-meta">
-                        <span class="exp-status exp-status--green exp-status--past">// FREELANCE</span>
-                        <span class="exp-meta-item"><span class="exp-meta-v">Mar 2025 – Present</span></span>
-                    </div>
-                    <ul class="exp-desc">
-                        <li>Built a full-stack SAT, AP and IB test simulator with Next.js, React and Tailwind, used by 200+ students.</li>
-                        <li>Integrated Supabase Auth and PostgreSQL for real-time answer syncing, timers and cross-device session resumption.</li>
-                        <li>Cut response time from 30 seconds to 5 with server-side rendering, leaner queries and a smaller client bundle.</li>
-                        <li>Built SQL reports on domain mastery and accuracy that supported score gains of up to 400 points in 90 days.</li>
-                    </ul>
-                    <div class="tag-container">
-                        <span class="tag">next.js</span>
-                        <span class="tag">supabase</span>
-                        <span class="tag">postgresql</span>
-                        <span class="tag">tailwind</span>
-                    </div>
-                </div>
-            </div>
-
             <!-- Past role: grey node + COMPLETED chip -->
             <div class="exp-item">
                 <div class="exp-node">
@@ -998,7 +961,7 @@
             <div class="resume-box-inner">
                 <div>
                     <p class="exp-role">Kyle Fernandez: Resume</p>
-                    <p class="whyme-text">One page, updated December 2026 with my EQ Bank co-op term, my incoming IBM role and my AZ-900 certification.</p>
+                    <p class="whyme-text">One page, updated December 2026 with my EQ Bank co-op term, my incoming IBM role, my AZ-900 certification and my EQ Bank AI belts.</p>
                 </div>
                 <div class="resume-actions">
                     <a href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" class="resume-btn">VIEW RESUME (PDF)</a>
@@ -1159,8 +1122,8 @@
       [LINKEDIN]
     </a>
 
-    <a href="#home" data-goto="about">
-      [HOME]
+    <a href="#about-me" data-goto="about">
+      [ABOUT ME]
     </a>
   </div>
 </footer>
@@ -1297,13 +1260,13 @@
         });
     });
 
-    // The name at the top goes to Home here (on the public page it offers the 3D room).
+    // The name at the top goes to About Me here (on the public page it offers the 3D room).
     // Cloning the element drops the shared script's "leave the 2D site?" handlers.
     var name = document.getElementById('myName');
     if (name) {
         var fresh = name.cloneNode(true);
-        fresh.setAttribute('aria-label', 'Go to the Home page');
-        fresh.setAttribute('title', 'Home');
+        fresh.setAttribute('aria-label', 'Go to About Me');
+        fresh.setAttribute('title', 'About Me');
         name.parentNode.replaceChild(fresh, name);
         function goHome(e) { e.preventDefault(); openTab('about'); document.querySelector('.content-section').scrollTop = 0; }
         fresh.addEventListener('click', goHome);
@@ -1320,7 +1283,7 @@
     });
 
     // Open the tab named in the address (e.g. /2d-website/co-op#goals), so every page has a shareable link
-    var map = { home: 'about', career: 'career', goals: 'goals', 'work-portfolio': 'work', projects: 'projects', contact: 'contact' };
+    var map = { 'about-me': 'about', home: 'about', career: 'career', goals: 'goals', 'work-portfolio': 'work', projects: 'projects', contact: 'contact' };
     function fromHash() {
         var h = location.hash.replace('#', '');
         if (map[h]) { openTab(map[h]); return; }

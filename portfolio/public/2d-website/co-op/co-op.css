@@ -1105,3 +1105,8 @@
     outline: 2px solid var(--green);
     outline-offset: 2px;
 }
+
+/* --- About this ePortfolio: purpose text sits above the contents links --- */
+.site-toc .toc-purpose {
+    margin-bottom: 22px;
+}
