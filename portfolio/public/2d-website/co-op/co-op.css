@@ -1123,7 +1123,7 @@
     width: 56px;
     height: 56px;
     background: var(--green);
-    font-size: 0;                 /* hide the ▶ glyph; the triangle below replaces it */
+    font-size: 0;
     box-shadow: inset 4px 4px 0 #a7f5c4, inset -4px -4px 0 #1f8a4c;
     clip-path: polygon(
         0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
