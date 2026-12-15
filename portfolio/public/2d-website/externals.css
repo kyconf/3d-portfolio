@@ -2066,3 +2066,104 @@ background-color: white;
     .exp-desc { font-size: 12px; }
     .exp-divider-label { font-size: 9px; }
 }
+
+
+/* =========================================================
+   8-BIT BORDERS (shared with co-op) — "4px border, 2 steps"
+   Each box keeps a real solid border (so hover/focus colours still work),
+   and clip-path cuts a two-step staircase out of every corner.
+   --s is one step; the border is two steps wide (2 x --s), so the inner
+   step pixel always lands inside the border and keeps the border colour.
+   ========================================================= */
+.pixel-box,
+.pixel-card,
+.toc-card,
+.impact-stat,
+.contact-card,
+.contact-input,
+.cert-thumb,
+.pd-window,
+.pd-back,
+.progress-bg,
+.work-figure img,
+.vision-photo img,
+.work-intro-photo img {
+    --s: 1.5px;
+    border-width: 3px;
+}
+/* Small things (tags, chips, buttons): same shape at half size */
+.tag,
+.tech-tag,
+.resume-btn,
+.exp-status,
+.contact-submit,
+.confirm-yes,
+.confirm-no,
+.pd-link {
+    --s: 1px;
+    border-width: 2px;
+}
+.pixel-box,
+.pixel-card,
+.toc-card,
+.impact-stat,
+.contact-card,
+.contact-input,
+.cert-thumb,
+.pd-window,
+.pd-back,
+.progress-bg,
+.work-figure img,
+.vision-photo img,
+.work-intro-photo img,
+.tag,
+.tech-tag,
+.resume-btn,
+.exp-status,
+.contact-submit,
+.confirm-yes,
+.confirm-no,
+.pd-link {
+    border-radius: 0;
+    /* Two-step staircase at each corner, clockwise from the top-left */
+    clip-path: polygon(
+        0 calc(var(--s) * 2), var(--s) calc(var(--s) * 2), var(--s) var(--s), calc(var(--s) * 2) var(--s), calc(var(--s) * 2) 0,
+        calc(100% - var(--s) * 2) 0, calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s)) var(--s), calc(100% - var(--s)) calc(var(--s) * 2), 100% calc(var(--s) * 2),
+        100% calc(100% - var(--s) * 2), calc(100% - var(--s)) calc(100% - var(--s) * 2), calc(100% - var(--s)) calc(100% - var(--s)), calc(100% - var(--s) * 2) calc(100% - var(--s)), calc(100% - var(--s) * 2) 100%,
+        calc(var(--s) * 2) 100%, calc(var(--s) * 2) calc(100% - var(--s)), var(--s) calc(100% - var(--s)), var(--s) calc(100% - var(--s) * 2), 0 calc(100% - var(--s) * 2)
+    );
+}
+
+/* =========================================================
+   NAV BAR (shared with co-op)
+   Same layout as the original: tabs sit directly between the nav bar's
+   full-width top and bottom lines, with only vertical dividers between
+   them (no frame above or below each tab). Lines are 3px to match the
+   8-bit borders everywhere else.
+   ========================================================= */
+.nav-container {
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+}
+.nav-item {
+    border-right: 3px solid var(--gray);
+}
+.nav-item:first-child {
+    border-left: 3px solid var(--gray);
+}
+@media (max-width: 700px) {
+    /* Wrapped rows on phones: a 3px line between the two rows too */
+    .nav-item {
+        border-bottom: 3px solid var(--gray);
+    }
+    .nav-item:nth-last-child(-n+4) {
+        border-bottom: none;
+    }
+}
+
+/* About: the quote sits on its own line, smaller and muted grey */
+.bio-box p.about-quote {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #9ca3af;
+}
