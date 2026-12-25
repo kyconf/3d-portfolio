@@ -76,7 +76,6 @@ let pendingVideoPlay = false;
 let updateTV = null;
 let updateClock = null;
 let ukulele = null;
-let whiteboardShadow = null;
 let whiteboardObject = null;
 let switchMesh = null;
 let drawWB = null;
@@ -93,7 +92,8 @@ const focusPresets = {
 };
 
 // Camera + renderer
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 1000);
+const CAMERA_NEAR = 0.1;   // closest it gets; updateNearPlane() pushes it out from there
+const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, CAMERA_NEAR, 1000);
 camera.position.set(0, 3, 10);
 
 // antialias is OFF 
@@ -1113,18 +1113,6 @@ function setDayNight(toDay) {
   // If the bed's message is showing, swap it to match the new time of day.
   if (hoverFocusActive && hoverFocusSubject === 'bed') tipBar.innerText = bedTipText();
 
-  if (whiteboardShadow) {
-    whiteboardShadow.traverse((child) => {
-      if (child.isMesh) {
-        child.receiveShadow = toDay;
-        child.castShadow    = toDay;
-      }
-    });
-    if (toDay) {
-      moonFill.shadow.needsUpdate = true;
-    }
-  }
-
   if (toDay) {
     sunKey.shadow.needsUpdate = true;
   } else {
@@ -1667,6 +1655,22 @@ const interactionBoundingBoxes = [];
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
+let wallMesh = null;           // hides whatever is behind it from the pointer
+
+/* The clickable under the raycaster's current ray, or null. The walls block it,
+   so nothing reacts from outside the room, but the window opening doesn't. */
+function pickClickable() {
+  const hit = raycaster.intersectObjects(interactionBoundingBoxes, false)[0];
+  if (!hit || isWallCloserThan(hit.distance)) return null;
+  return hit.object.userData.clickableTarget;
+}
+
+function isWallCloserThan(distance) {
+  if (!wallMesh) return false;
+  const wall = raycaster.intersectObject(wallMesh, false)[0];
+  return !!wall && wall.distance < distance;
+}
+
 function registerClickable(target) {
   if (!target || clickableObjects.indexOf(target) !== -1) return;
   clickableObjects.push(target);
@@ -1804,8 +1808,7 @@ function handleSceneClick(event) {
   mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
   mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const intersects = raycaster.intersectObjects(interactionBoundingBoxes, false);
-  const selected = intersects.length > 0 ? intersects[0].object.userData.clickableTarget : null;
+  const selected = pickClickable();
 
   // These two act on the object without moving the camera, so they work from
   // any view and are checked before the click-to-exit rule below.
@@ -1883,8 +1886,7 @@ function pickAtPointer() {
   mouse.x = ((pointerClient.x - rect.left) / rect.width) * 2 - 1;
   mouse.y = -((pointerClient.y - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(interactionBoundingBoxes, false);
-  return hits.length > 0 ? hits[0].object.userData.clickableTarget : null;
+  return pickClickable();
 }
 
 /* Which hover-to-focus subject does this object belong to, if any? Hovering
@@ -1959,6 +1961,16 @@ function isPointerOverScreen(margin = 0.18) {
   const my = (r.bottom - r.top) * margin;
   return pointerClient.x >= r.left - mx && pointerClient.x <= r.right + mx &&
          pointerClient.y >= r.top  - my && pointerClient.y <= r.bottom + my;
+}
+
+/* The test above is a flat rect on the viewport, so it can't tell that a wall is
+   in the way when you've orbited round to the outside. */
+function isScreenBehindWall() {
+  if (!_screenBoxReady) return false;
+  _screenBoxLocal.getCenter(_projV);
+  const distance = _projV.distanceTo(camera.position);
+  raycaster.set(camera.position, _projV.sub(camera.position).normalize());
+  return isWallCloserThan(distance);
 }
 
 function clearHoverExitTimer() {
@@ -2206,7 +2218,7 @@ function evaluateHoverFocus(hovered) {
          dropped straight back to the desk — the "it snaps to the body but
          doesn't zoom, then zooms when I move again" behaviour. Entry and stay
          now ask the same question, with hysteresis between them. */
-      if (isPointerOverScreen(FACE_ENTER_MARGIN)) goToBmo();
+      if (isPointerOverScreen(FACE_ENTER_MARGIN) && !isScreenBehindWall()) goToBmo();
       break;
 
     case VIEW_BMO:
@@ -2316,7 +2328,47 @@ const loader = new GLTFLoader();
 // please never remove, this allows it to even load in browsers
 loader.setDRACOLoader(dracoLoader);
 
-const SCENE_GLB = '/scene-revised.glb';
+const SCENE_GLB = '/scene-update.glb';
+
+/* The whiteboard's frame is modelled with faces missing and others pointing the
+   wrong way. That confuses its shadows and leaves its sides pitch black, so swap
+   in clean geometry of the same size: a flat board with a solid frame around it.
+   Meshes, names and materials stay as they are in the GLB. */
+function rebuildWhiteboard(whiteboard) {
+  const [board, frame] = ['Material.044', 'Material.045'].map((name) =>
+    whiteboard.children.find((child) => child.isMesh && child.material.name === name));
+  if (!board || !frame) return;
+
+  // In the board's own space the outer edge is at +-1 and the wall is at -z.
+  const INNER_X = 0.945, INNER_Y = 0.935;
+
+  const surface = new THREE.PlaneGeometry(INNER_X * 2, INNER_Y * 2);
+  surface.translate(0, 0, -1);
+
+  const outline = new THREE.Shape()
+    .moveTo(-1, -1).lineTo(1, -1).lineTo(1, 1).lineTo(-1, 1).closePath();
+  outline.holes.push(new THREE.Path()
+    .moveTo(-INNER_X, -INNER_Y).lineTo(-INNER_X, INNER_Y)
+    .lineTo(INNER_X, INNER_Y).lineTo(INNER_X, -INNER_Y).closePath());
+  const ring = new THREE.ExtrudeGeometry(outline, { depth: 2, bevelEnabled: false });
+  ring.translate(0, 0, -1);
+
+  // Every light is in front of or to the left of the board, so a true sideways
+  // normal gets nothing and goes black. Lean the sides' normals towards the room
+  // so they shade like a dimmer version of the front. The board is squashed
+  // almost flat, so undo its scale to get that lean in world space.
+  const LEAN = 1.6;
+  const { scale } = whiteboard;
+  const normal = ring.attributes.normal;
+  for (let i = 0; i < normal.count; i++) {
+    if (Math.abs(normal.getZ(i)) > 0.5) continue;
+    const n = new THREE.Vector3(normal.getX(i), normal.getY(i), LEAN).multiply(scale).normalize();
+    normal.setXYZ(i, n.x, n.y, n.z);
+  }
+
+  board.geometry = surface;
+  frame.geometry = ring;
+}
 
 function startSceneLoad() {
   console.log(`[load] requesting ${SCENE_GLB}`);
@@ -2517,6 +2569,7 @@ function startSceneLoad() {
     }
 
     ukulele = model.getObjectByName('ukulele');
+    wallMesh = model.getObjectByName('Wall') || null;
     if (ukulele) registerClickable(ukulele);
     // bmo_body's mesh (leftArm.002) has 13 primitives, so GLTFLoader turns it
     // into a Group with children leftArm002_0..12. Targeting leftArm002_8 got
@@ -2526,37 +2579,21 @@ function startSceneLoad() {
                    || model.getObjectByName('leftArm002_8');
     bmoObject = bmoMesh;
     const whiteboard = model.getObjectByName('Whiteboard');
-    whiteboardShadow = whiteboard;
     whiteboardObject = whiteboard;
   
 
-    if (whiteboardShadow) {
-      whiteboardShadow.traverse((child) => {
+    // The board takes shadows in both modes, like the wall behind it, so it dims
+    // and brightens with the light switch. Don't toggle this with the light: the
+    // board would jump at once while the lights are still fading.
+    if (whiteboard) {
+      rebuildWhiteboard(whiteboard);
+      whiteboard.traverse((child) => {
         if (child.isMesh) {
-          child.receiveShadow = false;
-          child.castShadow    = false;
+          child.receiveShadow = true;
+          child.castShadow    = false;   // its own shadow is a hard black line under the frame
         }
       });
       renderer.compile(scene, camera);
-
-      const scheduleIdle = window.requestIdleCallback
-        ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
-        : (cb) => setTimeout(cb, 100);
-      scheduleIdle(() => {
-        whiteboardShadow.traverse((child) => {
-          if (child.isMesh) {
-            child.receiveShadow = true;
-            child.castShadow    = true;
-          }
-        });
-        renderer.compile(scene, camera);
-        whiteboardShadow.traverse((child) => {
-          if (child.isMesh) {
-            child.receiveShadow = false;
-            child.castShadow    = false;
-          }
-        });
-      });
     }
 
     const bed        = model.getObjectByName('MCBed');
@@ -3212,6 +3249,22 @@ function updateFPS() {
   }
 }
 
+/* Very thin things, like the cardboard box's flaps, flicker from across the room
+   if the near plane stays at 0.1: there isn't enough depth precision left to tell
+   their front from their back. So push it out as the camera backs away from the
+   room, keeping well short of anything visible. */
+const roomBounds = new THREE.Box3();
+function updateNearPlane() {
+  if (!wallMesh) return;
+  if (roomBounds.isEmpty()) roomBounds.setFromObject(wallMesh);
+  // The 0.5 leaves room for the trim and floor that stick out past the walls.
+  const gap = roomBounds.distanceToPoint(camera.position) - 0.5;
+  const near = Math.max(CAMERA_NEAR, gap * 0.5);
+  if (Math.abs(near - camera.near) < camera.near * 0.05) return;
+  camera.near = near;
+  camera.updateProjectionMatrix();
+}
+
 function animate() {
   requestAnimationFrame(animate);
   updateFPS();
@@ -3325,6 +3378,7 @@ function animate() {
   outlinePass.enabled = !transitioning && !isFocusedOnBMO && !isBrowsingScreen &&
     outlinePass.selectedObjects.length > 0;
 
+  updateNearPlane();
   composer.render();
   // Only costs anything while the iframe is actually mounted.
   if (isBrowsingScreen) layoutScreenOverlay();
