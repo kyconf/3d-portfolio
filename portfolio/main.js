@@ -76,7 +76,6 @@ let pendingVideoPlay = false;
 let updateTV = null;
 let updateClock = null;
 let ukulele = null;
-let whiteboardShadow = null;
 let whiteboardObject = null;
 let switchMesh = null;
 let drawWB = null;
@@ -93,7 +92,8 @@ const focusPresets = {
 };
 
 // Camera + renderer
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 1000);
+const CAMERA_NEAR = 0.1;   // closest it gets; updateNearPlane() pushes it out from there
+const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, CAMERA_NEAR, 1000);
 camera.position.set(0, 3, 10);
 
 // antialias is OFF 
@@ -541,9 +541,18 @@ function dismissLoadingScreen() {
     loadingScreen.classList.add('fade-out');
     setTimeout(() => {
       loadingScreen.remove();
+      const onReady = () => {
+        appReady = true;
+        showHelpTooltip();
+      };
+      if (roomDrop) {
+        // The room starts out of frame, so a slow fade would only hide the fall.
+        renderer.domElement.style.transition = 'opacity 0.2s ease-out';
+        startRoomDrop(onReady);
+      } else {
+        onReady();
+      }
       renderer.domElement.style.opacity = '1';
-      appReady = true;
-      showHelpTooltip();
     }, 700);
   }, 250);
 }
@@ -1005,6 +1014,7 @@ let dayNightAnimId = null;
 
 let groundPlaneMesh = null;
 let groundPlaneDayColor = null;
+let roomFloor = null;          // the pool of light and shadow the room sits on
 const GROUND_NIGHT_COLOR = new THREE.Color(0x5f6163);
 
 const NIGHT_PALETTE = {
@@ -1026,6 +1036,8 @@ const NIGHT_PALETTE = {
   moonKeyIntensity:  2.4,
   dustOpacity:       0,
   groundColor:       GROUND_NIGHT_COLOR,
+  floorColor:        new THREE.Color(0x40598c),
+  floorShadow:       0.85,
 };
 
 const DAY_PALETTE = {
@@ -1046,6 +1058,8 @@ const DAY_PALETTE = {
   moonKeyColor:      new THREE.Color(0x8aa6d0),
   moonKeyIntensity:  0,
   dustOpacity:       0.7,
+  floorColor:        new THREE.Color(0xe4f1fa),
+  floorShadow:       0.8,
 };
 
 
@@ -1099,18 +1113,6 @@ function setDayNight(toDay) {
   // If the bed's message is showing, swap it to match the new time of day.
   if (hoverFocusActive && hoverFocusSubject === 'bed') tipBar.innerText = bedTipText();
 
-  if (whiteboardShadow) {
-    whiteboardShadow.traverse((child) => {
-      if (child.isMesh) {
-        child.receiveShadow = toDay;
-        child.castShadow    = toDay;
-      }
-    });
-    if (toDay) {
-      moonFill.shadow.needsUpdate = true;
-    }
-  }
-
   if (toDay) {
     sunKey.shadow.needsUpdate = true;
   } else {
@@ -1139,6 +1141,8 @@ function setDayNight(toDay) {
     moonKeyColor:      moonKey.color.clone(),
     moonKeyIntensity:  moonKey.intensity,
     dustOpacity:       window._dust ? window._dust.material.opacity : 0,
+    floorColor:        roomFloor ? roomFloor.pool.material.color.clone() : null,
+    floorShadow:       roomFloor ? roomFloor.shadow.material.opacity : 0,
     beamColor:         window._beam ? window._beam.material.uniforms.uColor.value.clone() : null,
     beamIntensity:     window._beam ? window._beam.material.uniforms.uIntensity.value : null,
     groundColor:       (() => {
@@ -1176,6 +1180,11 @@ function setDayNight(toDay) {
     moonKey.intensity   = THREE.MathUtils.lerp(start.moonKeyIntensity, to.moonKeyIntensity, eased);
     if (window._dust) {
       window._dust.material.opacity = THREE.MathUtils.lerp(start.dustOpacity, to.dustOpacity, eased);
+    }
+
+    if (roomFloor && start.floorColor) {
+      roomFloor.pool.material.color.copy(start.floorColor).lerp(to.floorColor, eased);
+      roomFloor.shadow.material.opacity = THREE.MathUtils.lerp(start.floorShadow, to.floorShadow, eased);
     }
 
     if (window._beam && start.beamColor) {
@@ -1387,6 +1396,233 @@ window.addEventListener('mousemove', (e) => {
   );
 });
 
+// --- Room drop-in -----------------------------------------------------------
+/* The opening: the room falls out of the air, squashes as it hits the floor,
+   hops once and settles, then the camera flies in to the desk.
+
+   Nothing in the scene actually moves. Shadow maps are rendered once and then
+   frozen, and the click proxies, steam and lights all sit at fixed world
+   positions, so moving the model would tear it away from all of them. Instead
+   the inverse of the room's motion goes into the camera matrices, which looks
+   identical. The floor is the only thing that has to stay put, so it is
+   counter-moved by the same matrix. */
+const DROP_LEAD_IN    = 0.15;  // s of empty floor before the room falls
+const DROP_FALL_TIME  = 0.42;  // s from out of frame to impact
+const DROP_STRETCH    = 0.07;  // how far it elongates by the end of the fall
+const DROP_SQUASH     = 0.17;  // how hard it flattens on impact
+const DROP_HOP        = 2.2;   // height of the rebound, relative to the squash
+const DROP_SPRING     = 24;    // rad/s; higher = quicker, tighter bounces
+const DROP_DAMPING    = 8.5;   // higher = settles sooner
+const DROP_SETTLE     = 1.0;   // s from impact until the camera heads for the desk
+const DROP_PULLBACK   = 1.2;   // camera distance, relative to the room view
+const DROP_PUFF_COUNT = 260;
+const DROP_PUFF_TIME  = 0.75;
+
+let roomDrop = null;           // set from scene load until the room has landed
+
+/* A soft-edged patch lying on the floor. alphaAt(x, z) gives its opacity, with
+   x and z running from -1 to 1 across the patch. */
+function makeFloorPatch(size, color, alphaAt) {
+  const RES = 128;
+  const cvs = document.createElement('canvas');
+  cvs.width = cvs.height = RES;
+  const ctx = cvs.getContext('2d');
+  const img = ctx.createImageData(RES, RES);
+  for (let i = 0; i < RES * RES; i++) {
+    const x = ((i % RES) + 0.5) / RES * 2 - 1;
+    const z = (Math.floor(i / RES) + 0.5) / RES * 2 - 1;
+    img.data.fill(255, i * 4, i * 4 + 3);
+    img.data[i * 4 + 3] = 255 * THREE.MathUtils.clamp(alphaAt(x, z), 0, 1);
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(size, size),
+    new THREE.MeshBasicMaterial({
+      color, map: new THREE.CanvasTexture(cvs), transparent: true, depthWrite: false,
+    })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  return mesh;
+}
+
+/* The floor the room sits on: a soft pool of light with the room's shadow in
+   it. It stays for the whole visit, and setDayNight recolours it. */
+function addRoomFloor(roomBox) {
+  const center = roomBox.getCenter(new THREE.Vector3());
+  const size   = roomBox.getSize(new THREE.Vector3());
+  const span   = Math.max(size.x, size.z);
+
+  const pool = makeFloorPatch(span * 3.4, NIGHT_PALETTE.floorColor,
+    (x, z) => 0.7 * (1 - Math.hypot(x, z)));
+  pool.position.set(center.x, roomBox.min.y - 0.02, center.z);
+  pool.renderOrder = -2;
+
+  // Square like the room: darkest along the base, fading outward from there. A
+  // round shadow is hidden under the room and all but vanishes at the corners.
+  const SHADOW_SCALE = 1.9;
+  const footprint = 1 / SHADOW_SCALE;
+  const shadow = makeFloorPatch(span * SHADOW_SCALE, 0x000000, (x, z) => {
+    const outside = Math.hypot(
+      Math.max(Math.abs(x) - footprint, 0),
+      Math.max(Math.abs(z) - footprint, 0)
+    ) / (1 - footprint);
+    return Math.max(1 - outside, 0) ** 2;
+  });
+  shadow.position.set(center.x, roomBox.min.y - 0.01, center.z);
+  shadow.material.opacity = NIGHT_PALETTE.floorShadow;
+  shadow.renderOrder = -1;
+
+  const group = new THREE.Group();
+  group.matrixAutoUpdate = false;
+  group.add(pool, shadow);
+  scene.add(group);
+  roomFloor = { group, pool, shadow };
+}
+
+/* Called once the room is in the scene. Until startRoomDrop runs it is held at
+   rest in frame behind the loading screen, so shaders and textures are ready
+   and the fall itself doesn't hitch. */
+function prepareRoomDrop(roomBox) {
+  const center = roomBox.getCenter(new THREE.Vector3());
+  const size   = roomBox.getSize(new THREE.Vector3());
+  const base   = new THREE.Vector3(center.x, roomBox.min.y, center.z);
+
+  controls.target.copy(defaultControlsTarget);
+  camera.position.copy(defaultCameraPosition).sub(center).multiplyScalar(DROP_PULLBACK).add(center);
+  camera.lookAt(controls.target);
+  camera.updateMatrixWorld();
+
+  const viewHeight = 2 * camera.position.distanceTo(center) *
+    Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+
+  // Dust kicked out from under the four edges of the base.
+  const puffFrom = [];
+  const puffDir  = [];
+  for (let i = 0; i < DROP_PUFF_COUNT; i++) {
+    const along = Math.random() * 2 - 1;
+    const sign  = i % 2 ? 1 : -1;
+    const onX   = i % 4 < 2;
+    const nx = onX ? sign : along;
+    const nz = onX ? along : sign;
+    const out = 0.5 + Math.random() * 0.08;   // scattered, so it reads as a cloud and not a line
+    puffFrom.push(new THREE.Vector3(base.x + nx * size.x * out, base.y, base.z + nz * size.z * out));
+    puffDir.push(new THREE.Vector3(nx, 0.15 + Math.random() * 0.5, nz)
+      .multiplyScalar(0.5 + Math.random() * 1.1));
+  }
+  const puffGeo = new THREE.BufferGeometry();
+  puffGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DROP_PUFF_COUNT * 3), 3));
+  const puff = new THREE.Points(puffGeo, new THREE.PointsMaterial({
+    size: 0.7, map: dustTex, color: 0x9fb0d0, transparent: true, opacity: 0, depthWrite: false,
+  }));
+  puff.frustumCulled = false;
+
+  roomFloor.group.add(puff);
+
+  roomDrop = {
+    base, puff, puffFrom, puffDir,
+    height: viewHeight * 0.52 + size.y / 2,   // just clear of the frame
+    pose: camera.matrixWorld.clone(),
+    poseInverse: camera.matrixWorldInverse.clone(),
+    motion: new THREE.Matrix4(),
+    started: false,
+    time: 0,
+    lastTime: 0,
+    onLanded: null,
+  };
+  camera.matrixWorldAutoUpdate = false;
+}
+
+function startRoomDrop(onLanded) {
+  roomDrop.started = true;
+  roomDrop.lastTime = performance.now();
+  roomDrop.onLanded = onLanded;
+}
+
+function updateRoomDrop() {
+  const d = roomDrop;
+  if (d.started) {
+    const now = performance.now();
+    // Clamped so one slow frame can't skip the fall.
+    d.time += Math.min((now - d.lastTime) / 1000, 0.05);
+    d.lastTime = now;
+  }
+
+  const fall   = THREE.MathUtils.clamp((d.time - DROP_LEAD_IN) / DROP_FALL_TIME, 0, 1);
+  const impact = d.time - DROP_LEAD_IN - DROP_FALL_TIME;   // seconds since landing
+
+  let lift = 0;
+  let squash = 0;                                          // + flat, - tall
+  if (d.started && impact < 0) {
+    lift   = d.height * (1 - fall * fall);
+    squash = -DROP_STRETCH * fall;
+  } else if (d.started) {
+    // One damped spring drives both: each squash releases into a smaller hop.
+    const decay  = Math.exp(-DROP_DAMPING * impact);
+    const spring = DROP_SQUASH * decay * Math.sin(DROP_SPRING * impact);
+    squash = spring - DROP_STRETCH * decay * Math.cos(DROP_SPRING * impact);
+    lift   = Math.max(0, -spring) * DROP_HOP;
+  }
+
+  // Scale about the middle of the base, so the underside stays on the floor.
+  const sy  = 1 - squash;
+  const sxz = 1 / Math.sqrt(sy);
+  d.motion.makeScale(sxz, sy, sxz).setPosition(
+    d.base.x * (1 - sxz),
+    d.base.y * (1 - sy) + lift,
+    d.base.z * (1 - sxz)
+  );
+  camera.matrixWorldInverse.multiplyMatrices(d.poseInverse, d.motion);
+  camera.matrixWorld.copy(camera.matrixWorldInverse).invert();
+  roomFloor.group.matrix.copy(d.motion).invert();
+  roomFloor.group.matrixWorldNeedsUpdate = true;
+
+  // The shadow tightens and darkens as the room closes in on it.
+  const near = 1 - Math.min(lift / d.height, 1);
+  roomFloor.pool.material.opacity   = Math.min(d.time / DROP_LEAD_IN, 1);
+  roomFloor.shadow.material.opacity = NIGHT_PALETTE.floorShadow * near * near;
+  roomFloor.shadow.scale.setScalar(1.5 - 0.5 * near);
+
+  if (d.started && impact >= 0) {
+    const travel = (1 - Math.exp(-4.5 * impact));
+    const pos = d.puff.geometry.attributes.position;
+    for (let i = 0; i < DROP_PUFF_COUNT; i++) {
+      const from = d.puffFrom[i];
+      const dir  = d.puffDir[i];
+      pos.setXYZ(i, from.x + dir.x * travel, from.y + dir.y * travel, from.z + dir.z * travel);
+    }
+    pos.needsUpdate = true;
+    d.puff.material.opacity = 0.45 * Math.max(0, 1 - impact / DROP_PUFF_TIME) ** 2;
+  }
+
+  if (impact >= DROP_SETTLE) finishRoomDrop();
+}
+
+/* Landed: hand the camera back and fly in to the opening desk view. */
+function finishRoomDrop() {
+  const { puff, onLanded } = roomDrop;
+  roomDrop = null;
+
+  camera.matrixWorldAutoUpdate = true;
+  camera.updateMatrixWorld();
+  roomFloor.group.matrix.identity();
+  roomFloor.group.matrixWorldNeedsUpdate = true;
+  roomFloor.shadow.material.opacity = NIGHT_PALETTE.floorShadow;
+  roomFloor.shadow.scale.setScalar(1);
+
+  // The dust has faded by now. Its texture stays: the room's own dust uses it.
+  puff.removeFromParent();
+  puff.geometry.dispose();
+  puff.material.dispose();
+
+  isFocusingObject = true;
+  lastFocusTime = performance.now();
+  focusAnimStartTime = performance.now();
+  beginCameraTransition();
+
+  onLanded();
+}
+
 const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
   type: THREE.HalfFloatType,
   minFilter: THREE.LinearFilter,
@@ -1418,6 +1654,22 @@ const clickableObjects = [];
 const interactionBoundingBoxes = [];
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
+
+let wallMesh = null;           // hides whatever is behind it from the pointer
+
+/* The clickable under the raycaster's current ray, or null. The walls block it,
+   so nothing reacts from outside the room, but the window opening doesn't. */
+function pickClickable() {
+  const hit = raycaster.intersectObjects(interactionBoundingBoxes, false)[0];
+  if (!hit || isWallCloserThan(hit.distance)) return null;
+  return hit.object.userData.clickableTarget;
+}
+
+function isWallCloserThan(distance) {
+  if (!wallMesh) return false;
+  const wall = raycaster.intersectObject(wallMesh, false)[0];
+  return !!wall && wall.distance < distance;
+}
 
 function registerClickable(target) {
   if (!target || clickableObjects.indexOf(target) !== -1) return;
@@ -1556,8 +1808,7 @@ function handleSceneClick(event) {
   mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
   mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const intersects = raycaster.intersectObjects(interactionBoundingBoxes, false);
-  const selected = intersects.length > 0 ? intersects[0].object.userData.clickableTarget : null;
+  const selected = pickClickable();
 
   // These two act on the object without moving the camera, so they work from
   // any view and are checked before the click-to-exit rule below.
@@ -1635,8 +1886,7 @@ function pickAtPointer() {
   mouse.x = ((pointerClient.x - rect.left) / rect.width) * 2 - 1;
   mouse.y = -((pointerClient.y - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(interactionBoundingBoxes, false);
-  return hits.length > 0 ? hits[0].object.userData.clickableTarget : null;
+  return pickClickable();
 }
 
 /* Which hover-to-focus subject does this object belong to, if any? Hovering
@@ -1711,6 +1961,16 @@ function isPointerOverScreen(margin = 0.18) {
   const my = (r.bottom - r.top) * margin;
   return pointerClient.x >= r.left - mx && pointerClient.x <= r.right + mx &&
          pointerClient.y >= r.top  - my && pointerClient.y <= r.bottom + my;
+}
+
+/* The test above is a flat rect on the viewport, so it can't tell that a wall is
+   in the way when you've orbited round to the outside. */
+function isScreenBehindWall() {
+  if (!_screenBoxReady) return false;
+  _screenBoxLocal.getCenter(_projV);
+  const distance = _projV.distanceTo(camera.position);
+  raycaster.set(camera.position, _projV.sub(camera.position).normalize());
+  return isWallCloserThan(distance);
 }
 
 function clearHoverExitTimer() {
@@ -1958,7 +2218,7 @@ function evaluateHoverFocus(hovered) {
          dropped straight back to the desk — the "it snaps to the body but
          doesn't zoom, then zooms when I move again" behaviour. Entry and stay
          now ask the same question, with hysteresis between them. */
-      if (isPointerOverScreen(FACE_ENTER_MARGIN)) goToBmo();
+      if (isPointerOverScreen(FACE_ENTER_MARGIN) && !isScreenBehindWall()) goToBmo();
       break;
 
     case VIEW_BMO:
@@ -2068,7 +2328,47 @@ const loader = new GLTFLoader();
 // please never remove, this allows it to even load in browsers
 loader.setDRACOLoader(dracoLoader);
 
-const SCENE_GLB = '/scene-revised.glb';
+const SCENE_GLB = '/scene-update.glb';
+
+/* The whiteboard's frame is modelled with faces missing and others pointing the
+   wrong way. That confuses its shadows and leaves its sides pitch black, so swap
+   in clean geometry of the same size: a flat board with a solid frame around it.
+   Meshes, names and materials stay as they are in the GLB. */
+function rebuildWhiteboard(whiteboard) {
+  const [board, frame] = ['Material.044', 'Material.045'].map((name) =>
+    whiteboard.children.find((child) => child.isMesh && child.material.name === name));
+  if (!board || !frame) return;
+
+  // In the board's own space the outer edge is at +-1 and the wall is at -z.
+  const INNER_X = 0.945, INNER_Y = 0.935;
+
+  const surface = new THREE.PlaneGeometry(INNER_X * 2, INNER_Y * 2);
+  surface.translate(0, 0, -1);
+
+  const outline = new THREE.Shape()
+    .moveTo(-1, -1).lineTo(1, -1).lineTo(1, 1).lineTo(-1, 1).closePath();
+  outline.holes.push(new THREE.Path()
+    .moveTo(-INNER_X, -INNER_Y).lineTo(-INNER_X, INNER_Y)
+    .lineTo(INNER_X, INNER_Y).lineTo(INNER_X, -INNER_Y).closePath());
+  const ring = new THREE.ExtrudeGeometry(outline, { depth: 2, bevelEnabled: false });
+  ring.translate(0, 0, -1);
+
+  // Every light is in front of or to the left of the board, so a true sideways
+  // normal gets nothing and goes black. Lean the sides' normals towards the room
+  // so they shade like a dimmer version of the front. The board is squashed
+  // almost flat, so undo its scale to get that lean in world space.
+  const LEAN = 1.6;
+  const { scale } = whiteboard;
+  const normal = ring.attributes.normal;
+  for (let i = 0; i < normal.count; i++) {
+    if (Math.abs(normal.getZ(i)) > 0.5) continue;
+    const n = new THREE.Vector3(normal.getX(i), normal.getY(i), LEAN).multiply(scale).normalize();
+    normal.setXYZ(i, n.x, n.y, n.z);
+  }
+
+  board.geometry = surface;
+  frame.geometry = ring;
+}
 
 function startSceneLoad() {
   console.log(`[load] requesting ${SCENE_GLB}`);
@@ -2269,6 +2569,7 @@ function startSceneLoad() {
     }
 
     ukulele = model.getObjectByName('ukulele');
+    wallMesh = model.getObjectByName('Wall') || null;
     if (ukulele) registerClickable(ukulele);
     // bmo_body's mesh (leftArm.002) has 13 primitives, so GLTFLoader turns it
     // into a Group with children leftArm002_0..12. Targeting leftArm002_8 got
@@ -2278,37 +2579,21 @@ function startSceneLoad() {
                    || model.getObjectByName('leftArm002_8');
     bmoObject = bmoMesh;
     const whiteboard = model.getObjectByName('Whiteboard');
-    whiteboardShadow = whiteboard;
     whiteboardObject = whiteboard;
   
 
-    if (whiteboardShadow) {
-      whiteboardShadow.traverse((child) => {
+    // The board takes shadows in both modes, like the wall behind it, so it dims
+    // and brightens with the light switch. Don't toggle this with the light: the
+    // board would jump at once while the lights are still fading.
+    if (whiteboard) {
+      rebuildWhiteboard(whiteboard);
+      whiteboard.traverse((child) => {
         if (child.isMesh) {
-          child.receiveShadow = false;
-          child.castShadow    = false;
+          child.receiveShadow = true;
+          child.castShadow    = false;   // its own shadow is a hard black line under the frame
         }
       });
       renderer.compile(scene, camera);
-
-      const scheduleIdle = window.requestIdleCallback
-        ? (cb) => window.requestIdleCallback(cb, { timeout: 1500 })
-        : (cb) => setTimeout(cb, 100);
-      scheduleIdle(() => {
-        whiteboardShadow.traverse((child) => {
-          if (child.isMesh) {
-            child.receiveShadow = true;
-            child.castShadow    = true;
-          }
-        });
-        renderer.compile(scene, camera);
-        whiteboardShadow.traverse((child) => {
-          if (child.isMesh) {
-            child.receiveShadow = false;
-            child.castShadow    = false;
-          }
-        });
-      });
     }
 
     const bed        = model.getObjectByName('MCBed');
@@ -2806,6 +3091,11 @@ function startSceneLoad() {
     if (window._loadBMOVideo) window._loadBMOVideo();
     if (tvScreenMesh) registerClickable(tvScreenMesh);
 
+    addRoomFloor(box);
+    // Must come after the opening pose above: it borrows the camera, then
+    // flies it to that pose once the room has landed.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) prepareRoomDrop(box);
+
     dismissLoadingScreen();
     dracoLoader.dispose();
     warmAudio();
@@ -2959,6 +3249,22 @@ function updateFPS() {
   }
 }
 
+/* Very thin things, like the cardboard box's flaps, flicker from across the room
+   if the near plane stays at 0.1: there isn't enough depth precision left to tell
+   their front from their back. So push it out as the camera backs away from the
+   room, keeping well short of anything visible. */
+const roomBounds = new THREE.Box3();
+function updateNearPlane() {
+  if (!wallMesh) return;
+  if (roomBounds.isEmpty()) roomBounds.setFromObject(wallMesh);
+  // The 0.5 leaves room for the trim and floor that stick out past the walls.
+  const gap = roomBounds.distanceToPoint(camera.position) - 0.5;
+  const near = Math.max(CAMERA_NEAR, gap * 0.5);
+  if (Math.abs(near - camera.near) < camera.near * 0.05) return;
+  camera.near = near;
+  camera.updateProjectionMatrix();
+}
+
 function animate() {
   requestAnimationFrame(animate);
   updateFPS();
@@ -3038,7 +3344,9 @@ function animate() {
   // (evaluateHoverFocus re-flags itself if it's still blocked.)
   if (hoverRecheckPending && pointerClient.valid) evaluateHoverFocus();
 
-  if (isFocusedOnBMO && !isFocusingObject && !isEscapeAnimating) {
+  if (roomDrop) {
+    updateRoomDrop();
+  } else if (isFocusedOnBMO && !isFocusingObject && !isEscapeAnimating) {
     controls.enabled = false;
     // Damped rather than hard-set. animateObjectFocus flies to the SAME panned
     // goal, so when it hands over there is no discontinuity — that handover
@@ -3070,6 +3378,7 @@ function animate() {
   outlinePass.enabled = !transitioning && !isFocusedOnBMO && !isBrowsingScreen &&
     outlinePass.selectedObjects.length > 0;
 
+  updateNearPlane();
   composer.render();
   // Only costs anything while the iframe is actually mounted.
   if (isBrowsingScreen) layoutScreenOverlay();
@@ -3170,7 +3479,7 @@ window.addEventListener('keydown', (event) => {
   }
   // The browsing case returned above, so this covers everything else —
   // including a flight into the desktop that the user changed their mind about.
-  if (event.key === 'Escape' && !isEscapeAnimating && !helpOpen && !isVideoPlaying) {
+  if (event.key === 'Escape' && !isEscapeAnimating && !helpOpen && !isVideoPlaying && !roomDrop) {
     returnToRoomView();
   }
 });
