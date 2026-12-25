@@ -541,9 +541,18 @@ function dismissLoadingScreen() {
     loadingScreen.classList.add('fade-out');
     setTimeout(() => {
       loadingScreen.remove();
+      const onReady = () => {
+        appReady = true;
+        showHelpTooltip();
+      };
+      if (roomDrop) {
+        // The room starts out of frame, so a slow fade would only hide the fall.
+        renderer.domElement.style.transition = 'opacity 0.2s ease-out';
+        startRoomDrop(onReady);
+      } else {
+        onReady();
+      }
       renderer.domElement.style.opacity = '1';
-      appReady = true;
-      showHelpTooltip();
     }, 700);
   }, 250);
 }
@@ -1386,6 +1395,219 @@ window.addEventListener('mousemove', (e) => {
    -(e.clientY / window.innerHeight) * 2 + 1
   );
 });
+
+// --- Room drop-in -----------------------------------------------------------
+/* The opening: the room falls out of the air, squashes as it hits the floor,
+   hops once and settles, then the camera flies in to the desk.
+
+   Nothing in the scene actually moves. Shadow maps are rendered once and then
+   frozen, and the click proxies, steam and lights all sit at fixed world
+   positions, so moving the model would tear it away from all of them. Instead
+   the inverse of the room's motion goes into the camera matrices, which looks
+   identical. The floor effects are the only thing that has to stay put, so
+   they are counter-moved by the same matrix. */
+const DROP_LEAD_IN    = 0.15;  // s of empty floor before the room falls
+const DROP_FALL_TIME  = 0.42;  // s from out of frame to impact
+const DROP_STRETCH    = 0.07;  // how far it elongates by the end of the fall
+const DROP_SQUASH     = 0.17;  // how hard it flattens on impact
+const DROP_HOP        = 2.2;   // height of the rebound, relative to the squash
+const DROP_SPRING     = 24;    // rad/s; higher = quicker, tighter bounces
+const DROP_DAMPING    = 8.5;   // higher = settles sooner
+const DROP_SETTLE     = 1.0;   // s from impact until the camera heads for the desk
+const DROP_FLOOR_FADE = 0.7;   // s for the floor to fade once it does
+const DROP_PULLBACK   = 1.2;   // camera distance, relative to the room view
+const DROP_PUFF_COUNT = 260;
+const DROP_PUFF_TIME  = 0.75;
+
+let roomDrop = null;           // set from scene load until the room has landed
+
+function makeFloorDisc(size, color, stops) {
+  const cvs = document.createElement('canvas');
+  cvs.width = cvs.height = 128;
+  const ctx = cvs.getContext('2d');
+  const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([at, alpha]) => grad.addColorStop(at, `rgba(255,255,255,${alpha})`));
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(size, size),
+    new THREE.MeshBasicMaterial({
+      color, map: new THREE.CanvasTexture(cvs), transparent: true, opacity: 0, depthWrite: false,
+    })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  return mesh;
+}
+
+/* Called once the room is in the scene. Until startRoomDrop runs it is held at
+   rest in frame behind the loading screen, so shaders and textures are ready
+   and the fall itself doesn't hitch. */
+function prepareRoomDrop(roomBox) {
+  const center = roomBox.getCenter(new THREE.Vector3());
+  const size   = roomBox.getSize(new THREE.Vector3());
+  const base   = new THREE.Vector3(center.x, roomBox.min.y, center.z);
+
+  controls.target.copy(defaultControlsTarget);
+  camera.position.copy(defaultCameraPosition).sub(center).multiplyScalar(DROP_PULLBACK).add(center);
+  camera.lookAt(controls.target);
+  camera.updateMatrixWorld();
+
+  const viewHeight = 2 * camera.position.distanceTo(center) *
+    Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+
+  const floor = new THREE.Group();
+  floor.matrixAutoUpdate = false;
+  const span = Math.max(size.x, size.z);
+
+  const pool = makeFloorDisc(span * 3.4, 0x40598c, [[0, 0.7], [0.45, 0.35], [1, 0]]);
+  pool.position.copy(base).y -= 0.02;
+  pool.renderOrder = -2;
+
+  const shadow = makeFloorDisc(span * 1.9, 0x000000, [[0, 1], [0.55, 0.9], [1, 0]]);
+  shadow.position.copy(base).y -= 0.01;
+  shadow.renderOrder = -1;
+
+  // Dust kicked out from under the four edges of the base.
+  const puffFrom = [];
+  const puffDir  = [];
+  for (let i = 0; i < DROP_PUFF_COUNT; i++) {
+    const along = Math.random() * 2 - 1;
+    const sign  = i % 2 ? 1 : -1;
+    const onX   = i % 4 < 2;
+    const nx = onX ? sign : along;
+    const nz = onX ? along : sign;
+    const out = 0.5 + Math.random() * 0.08;   // scattered, so it reads as a cloud and not a line
+    puffFrom.push(new THREE.Vector3(base.x + nx * size.x * out, base.y, base.z + nz * size.z * out));
+    puffDir.push(new THREE.Vector3(nx, 0.15 + Math.random() * 0.5, nz)
+      .multiplyScalar(0.5 + Math.random() * 1.1));
+  }
+  const puffGeo = new THREE.BufferGeometry();
+  puffGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DROP_PUFF_COUNT * 3), 3));
+  const puff = new THREE.Points(puffGeo, new THREE.PointsMaterial({
+    size: 0.7, map: dustTex, color: 0x9fb0d0, transparent: true, opacity: 0, depthWrite: false,
+  }));
+  puff.frustumCulled = false;
+
+  floor.add(pool, shadow, puff);
+  scene.add(floor);
+
+  roomDrop = {
+    base, floor, pool, shadow, puff, puffFrom, puffDir,
+    height: viewHeight * 0.52 + size.y / 2,   // just clear of the frame
+    pose: camera.matrixWorld.clone(),
+    poseInverse: camera.matrixWorldInverse.clone(),
+    motion: new THREE.Matrix4(),
+    started: false,
+    time: 0,
+    lastTime: 0,
+    onLanded: null,
+  };
+  camera.matrixWorldAutoUpdate = false;
+}
+
+function startRoomDrop(onLanded) {
+  roomDrop.started = true;
+  roomDrop.lastTime = performance.now();
+  roomDrop.onLanded = onLanded;
+}
+
+function updateRoomDrop() {
+  const d = roomDrop;
+  if (d.started) {
+    const now = performance.now();
+    // Clamped so one slow frame can't skip the fall.
+    d.time += Math.min((now - d.lastTime) / 1000, 0.05);
+    d.lastTime = now;
+  }
+
+  const fall   = THREE.MathUtils.clamp((d.time - DROP_LEAD_IN) / DROP_FALL_TIME, 0, 1);
+  const impact = d.time - DROP_LEAD_IN - DROP_FALL_TIME;   // seconds since landing
+
+  let lift = 0;
+  let squash = 0;                                          // + flat, - tall
+  if (d.started && impact < 0) {
+    lift   = d.height * (1 - fall * fall);
+    squash = -DROP_STRETCH * fall;
+  } else if (d.started) {
+    // One damped spring drives both: each squash releases into a smaller hop.
+    const decay  = Math.exp(-DROP_DAMPING * impact);
+    const spring = DROP_SQUASH * decay * Math.sin(DROP_SPRING * impact);
+    squash = spring - DROP_STRETCH * decay * Math.cos(DROP_SPRING * impact);
+    lift   = Math.max(0, -spring) * DROP_HOP;
+  }
+
+  // Scale about the middle of the base, so the underside stays on the floor.
+  const sy  = 1 - squash;
+  const sxz = 1 / Math.sqrt(sy);
+  d.motion.makeScale(sxz, sy, sxz).setPosition(
+    d.base.x * (1 - sxz),
+    d.base.y * (1 - sy) + lift,
+    d.base.z * (1 - sxz)
+  );
+  camera.matrixWorldInverse.multiplyMatrices(d.poseInverse, d.motion);
+  camera.matrixWorld.copy(camera.matrixWorldInverse).invert();
+  d.floor.matrix.copy(d.motion).invert();
+  d.floor.matrixWorldNeedsUpdate = true;
+
+  // The shadow tightens and darkens as the room closes in on it.
+  const near = 1 - Math.min(lift / d.height, 1);
+  d.pool.material.opacity   = Math.min(d.time / DROP_LEAD_IN, 1);
+  d.shadow.material.opacity = 0.85 * near * near;
+  d.shadow.scale.setScalar(1.5 - 0.5 * near);
+
+  if (d.started && impact >= 0) {
+    const travel = (1 - Math.exp(-4.5 * impact));
+    const pos = d.puff.geometry.attributes.position;
+    for (let i = 0; i < DROP_PUFF_COUNT; i++) {
+      const from = d.puffFrom[i];
+      const dir  = d.puffDir[i];
+      pos.setXYZ(i, from.x + dir.x * travel, from.y + dir.y * travel, from.z + dir.z * travel);
+    }
+    pos.needsUpdate = true;
+    d.puff.material.opacity = 0.45 * Math.max(0, 1 - impact / DROP_PUFF_TIME) ** 2;
+  }
+
+  if (impact >= DROP_SETTLE) finishRoomDrop();
+}
+
+/* Landed: hand the camera back and fly in to the opening desk view. */
+function finishRoomDrop() {
+  const { floor, pool, shadow, onLanded } = roomDrop;
+  roomDrop = null;
+
+  camera.matrixWorldAutoUpdate = true;
+  camera.updateMatrixWorld();
+  floor.matrix.identity();
+  floor.matrixWorldNeedsUpdate = true;
+
+  isFocusingObject = true;
+  lastFocusTime = performance.now();
+  focusAnimStartTime = performance.now();
+  beginCameraTransition();
+
+  const fadeStart = performance.now();
+  const poolFrom = pool.material.opacity;
+  const shadowFrom = shadow.material.opacity;
+  (function fadeFloor() {
+    const left = 1 - (performance.now() - fadeStart) / (DROP_FLOOR_FADE * 1000);
+    if (left > 0) {
+      pool.material.opacity = poolFrom * left;
+      shadow.material.opacity = shadowFrom * left;
+      requestAnimationFrame(fadeFloor);
+      return;
+    }
+    scene.remove(floor);
+    floor.children.forEach((o) => {
+      // The puff borrows dustTex, which the room's own dust still uses.
+      if (o.material.map !== dustTex) o.material.map.dispose();
+      o.material.dispose();
+      o.geometry.dispose();
+    });
+  })();
+
+  onLanded();
+}
 
 const composerTarget = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
   type: THREE.HalfFloatType,
@@ -2806,6 +3028,10 @@ function startSceneLoad() {
     if (window._loadBMOVideo) window._loadBMOVideo();
     if (tvScreenMesh) registerClickable(tvScreenMesh);
 
+    // Must come after the opening pose above: it borrows the camera, then
+    // flies it to that pose once the room has landed.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) prepareRoomDrop(box);
+
     dismissLoadingScreen();
     dracoLoader.dispose();
     warmAudio();
@@ -3038,7 +3264,9 @@ function animate() {
   // (evaluateHoverFocus re-flags itself if it's still blocked.)
   if (hoverRecheckPending && pointerClient.valid) evaluateHoverFocus();
 
-  if (isFocusedOnBMO && !isFocusingObject && !isEscapeAnimating) {
+  if (roomDrop) {
+    updateRoomDrop();
+  } else if (isFocusedOnBMO && !isFocusingObject && !isEscapeAnimating) {
     controls.enabled = false;
     // Damped rather than hard-set. animateObjectFocus flies to the SAME panned
     // goal, so when it hands over there is no discontinuity — that handover
@@ -3170,7 +3398,7 @@ window.addEventListener('keydown', (event) => {
   }
   // The browsing case returned above, so this covers everything else —
   // including a flight into the desktop that the user changed their mind about.
-  if (event.key === 'Escape' && !isEscapeAnimating && !helpOpen && !isVideoPlaying) {
+  if (event.key === 'Escape' && !isEscapeAnimating && !helpOpen && !isVideoPlaying && !roomDrop) {
     returnToRoomView();
   }
 });
