@@ -1059,7 +1059,7 @@ const DAY_PALETTE = {
   moonKeyIntensity:  0,
   dustOpacity:       0.7,
   floorColor:        new THREE.Color(0xe4f1fa),
-  floorShadow:       0.45,
+  floorShadow:       0.8,
 };
 
 
@@ -1432,14 +1432,21 @@ const DROP_PUFF_TIME  = 0.75;
 
 let roomDrop = null;           // set from scene load until the room has landed
 
-function makeFloorDisc(size, color, stops) {
+/* A soft-edged patch lying on the floor. alphaAt(x, z) gives its opacity, with
+   x and z running from -1 to 1 across the patch. */
+function makeFloorPatch(size, color, alphaAt) {
+  const RES = 128;
   const cvs = document.createElement('canvas');
-  cvs.width = cvs.height = 128;
+  cvs.width = cvs.height = RES;
   const ctx = cvs.getContext('2d');
-  const grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  stops.forEach(([at, alpha]) => grad.addColorStop(at, `rgba(255,255,255,${alpha})`));
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 128, 128);
+  const img = ctx.createImageData(RES, RES);
+  for (let i = 0; i < RES * RES; i++) {
+    const x = ((i % RES) + 0.5) / RES * 2 - 1;
+    const z = (Math.floor(i / RES) + 0.5) / RES * 2 - 1;
+    img.data.fill(255, i * 4, i * 4 + 3);
+    img.data[i * 4 + 3] = 255 * THREE.MathUtils.clamp(alphaAt(x, z), 0, 1);
+  }
+  ctx.putImageData(img, 0, 0);
 
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(size, size),
@@ -1458,11 +1465,22 @@ function addRoomFloor(roomBox) {
   const size   = roomBox.getSize(new THREE.Vector3());
   const span   = Math.max(size.x, size.z);
 
-  const pool = makeFloorDisc(span * 3.4, NIGHT_PALETTE.floorColor, [[0, 0.7], [0.45, 0.35], [1, 0]]);
+  const pool = makeFloorPatch(span * 3.4, NIGHT_PALETTE.floorColor,
+    (x, z) => 0.7 * (1 - Math.hypot(x, z)));
   pool.position.set(center.x, roomBox.min.y - 0.02, center.z);
   pool.renderOrder = -2;
 
-  const shadow = makeFloorDisc(span * 1.9, 0x000000, [[0, 1], [0.55, 0.9], [1, 0]]);
+  // Square like the room: darkest along the base, fading outward from there. A
+  // round shadow is hidden under the room and all but vanishes at the corners.
+  const SHADOW_SCALE = 1.9;
+  const footprint = 1 / SHADOW_SCALE;
+  const shadow = makeFloorPatch(span * SHADOW_SCALE, 0x000000, (x, z) => {
+    const outside = Math.hypot(
+      Math.max(Math.abs(x) - footprint, 0),
+      Math.max(Math.abs(z) - footprint, 0)
+    ) / (1 - footprint);
+    return Math.max(1 - outside, 0) ** 2;
+  });
   shadow.position.set(center.x, roomBox.min.y - 0.01, center.z);
   shadow.material.opacity = NIGHT_PALETTE.floorShadow;
   shadow.renderOrder = -1;
