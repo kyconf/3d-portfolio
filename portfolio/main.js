@@ -1014,6 +1014,7 @@ let dayNightAnimId = null;
 
 let groundPlaneMesh = null;
 let groundPlaneDayColor = null;
+let roomFloor = null;          // the pool of light and shadow the room sits on
 const GROUND_NIGHT_COLOR = new THREE.Color(0x5f6163);
 
 const NIGHT_PALETTE = {
@@ -1035,6 +1036,8 @@ const NIGHT_PALETTE = {
   moonKeyIntensity:  2.4,
   dustOpacity:       0,
   groundColor:       GROUND_NIGHT_COLOR,
+  floorColor:        new THREE.Color(0x40598c),
+  floorShadow:       0.85,
 };
 
 const DAY_PALETTE = {
@@ -1055,6 +1058,8 @@ const DAY_PALETTE = {
   moonKeyColor:      new THREE.Color(0x8aa6d0),
   moonKeyIntensity:  0,
   dustOpacity:       0.7,
+  floorColor:        new THREE.Color(0xe4f1fa),
+  floorShadow:       0.45,
 };
 
 
@@ -1148,6 +1153,8 @@ function setDayNight(toDay) {
     moonKeyColor:      moonKey.color.clone(),
     moonKeyIntensity:  moonKey.intensity,
     dustOpacity:       window._dust ? window._dust.material.opacity : 0,
+    floorColor:        roomFloor ? roomFloor.pool.material.color.clone() : null,
+    floorShadow:       roomFloor ? roomFloor.shadow.material.opacity : 0,
     beamColor:         window._beam ? window._beam.material.uniforms.uColor.value.clone() : null,
     beamIntensity:     window._beam ? window._beam.material.uniforms.uIntensity.value : null,
     groundColor:       (() => {
@@ -1185,6 +1192,11 @@ function setDayNight(toDay) {
     moonKey.intensity   = THREE.MathUtils.lerp(start.moonKeyIntensity, to.moonKeyIntensity, eased);
     if (window._dust) {
       window._dust.material.opacity = THREE.MathUtils.lerp(start.dustOpacity, to.dustOpacity, eased);
+    }
+
+    if (roomFloor && start.floorColor) {
+      roomFloor.pool.material.color.copy(start.floorColor).lerp(to.floorColor, eased);
+      roomFloor.shadow.material.opacity = THREE.MathUtils.lerp(start.floorShadow, to.floorShadow, eased);
     }
 
     if (window._beam && start.beamColor) {
@@ -1404,8 +1416,8 @@ window.addEventListener('mousemove', (e) => {
    frozen, and the click proxies, steam and lights all sit at fixed world
    positions, so moving the model would tear it away from all of them. Instead
    the inverse of the room's motion goes into the camera matrices, which looks
-   identical. The floor effects are the only thing that has to stay put, so
-   they are counter-moved by the same matrix. */
+   identical. The floor is the only thing that has to stay put, so it is
+   counter-moved by the same matrix. */
 const DROP_LEAD_IN    = 0.15;  // s of empty floor before the room falls
 const DROP_FALL_TIME  = 0.42;  // s from out of frame to impact
 const DROP_STRETCH    = 0.07;  // how far it elongates by the end of the fall
@@ -1414,7 +1426,6 @@ const DROP_HOP        = 2.2;   // height of the rebound, relative to the squash
 const DROP_SPRING     = 24;    // rad/s; higher = quicker, tighter bounces
 const DROP_DAMPING    = 8.5;   // higher = settles sooner
 const DROP_SETTLE     = 1.0;   // s from impact until the camera heads for the desk
-const DROP_FLOOR_FADE = 0.7;   // s for the floor to fade once it does
 const DROP_PULLBACK   = 1.2;   // camera distance, relative to the room view
 const DROP_PUFF_COUNT = 260;
 const DROP_PUFF_TIME  = 0.75;
@@ -1433,11 +1444,34 @@ function makeFloorDisc(size, color, stops) {
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(size, size),
     new THREE.MeshBasicMaterial({
-      color, map: new THREE.CanvasTexture(cvs), transparent: true, opacity: 0, depthWrite: false,
+      color, map: new THREE.CanvasTexture(cvs), transparent: true, depthWrite: false,
     })
   );
   mesh.rotation.x = -Math.PI / 2;
   return mesh;
+}
+
+/* The floor the room sits on: a soft pool of light with the room's shadow in
+   it. It stays for the whole visit, and setDayNight recolours it. */
+function addRoomFloor(roomBox) {
+  const center = roomBox.getCenter(new THREE.Vector3());
+  const size   = roomBox.getSize(new THREE.Vector3());
+  const span   = Math.max(size.x, size.z);
+
+  const pool = makeFloorDisc(span * 3.4, NIGHT_PALETTE.floorColor, [[0, 0.7], [0.45, 0.35], [1, 0]]);
+  pool.position.set(center.x, roomBox.min.y - 0.02, center.z);
+  pool.renderOrder = -2;
+
+  const shadow = makeFloorDisc(span * 1.9, 0x000000, [[0, 1], [0.55, 0.9], [1, 0]]);
+  shadow.position.set(center.x, roomBox.min.y - 0.01, center.z);
+  shadow.material.opacity = NIGHT_PALETTE.floorShadow;
+  shadow.renderOrder = -1;
+
+  const group = new THREE.Group();
+  group.matrixAutoUpdate = false;
+  group.add(pool, shadow);
+  scene.add(group);
+  roomFloor = { group, pool, shadow };
 }
 
 /* Called once the room is in the scene. Until startRoomDrop runs it is held at
@@ -1455,18 +1489,6 @@ function prepareRoomDrop(roomBox) {
 
   const viewHeight = 2 * camera.position.distanceTo(center) *
     Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-
-  const floor = new THREE.Group();
-  floor.matrixAutoUpdate = false;
-  const span = Math.max(size.x, size.z);
-
-  const pool = makeFloorDisc(span * 3.4, 0x40598c, [[0, 0.7], [0.45, 0.35], [1, 0]]);
-  pool.position.copy(base).y -= 0.02;
-  pool.renderOrder = -2;
-
-  const shadow = makeFloorDisc(span * 1.9, 0x000000, [[0, 1], [0.55, 0.9], [1, 0]]);
-  shadow.position.copy(base).y -= 0.01;
-  shadow.renderOrder = -1;
 
   // Dust kicked out from under the four edges of the base.
   const puffFrom = [];
@@ -1489,11 +1511,10 @@ function prepareRoomDrop(roomBox) {
   }));
   puff.frustumCulled = false;
 
-  floor.add(pool, shadow, puff);
-  scene.add(floor);
+  roomFloor.group.add(puff);
 
   roomDrop = {
-    base, floor, pool, shadow, puff, puffFrom, puffDir,
+    base, puff, puffFrom, puffDir,
     height: viewHeight * 0.52 + size.y / 2,   // just clear of the frame
     pose: camera.matrixWorld.clone(),
     poseInverse: camera.matrixWorldInverse.clone(),
@@ -1547,14 +1568,14 @@ function updateRoomDrop() {
   );
   camera.matrixWorldInverse.multiplyMatrices(d.poseInverse, d.motion);
   camera.matrixWorld.copy(camera.matrixWorldInverse).invert();
-  d.floor.matrix.copy(d.motion).invert();
-  d.floor.matrixWorldNeedsUpdate = true;
+  roomFloor.group.matrix.copy(d.motion).invert();
+  roomFloor.group.matrixWorldNeedsUpdate = true;
 
   // The shadow tightens and darkens as the room closes in on it.
   const near = 1 - Math.min(lift / d.height, 1);
-  d.pool.material.opacity   = Math.min(d.time / DROP_LEAD_IN, 1);
-  d.shadow.material.opacity = 0.85 * near * near;
-  d.shadow.scale.setScalar(1.5 - 0.5 * near);
+  roomFloor.pool.material.opacity   = Math.min(d.time / DROP_LEAD_IN, 1);
+  roomFloor.shadow.material.opacity = NIGHT_PALETTE.floorShadow * near * near;
+  roomFloor.shadow.scale.setScalar(1.5 - 0.5 * near);
 
   if (d.started && impact >= 0) {
     const travel = (1 - Math.exp(-4.5 * impact));
@@ -1573,38 +1594,25 @@ function updateRoomDrop() {
 
 /* Landed: hand the camera back and fly in to the opening desk view. */
 function finishRoomDrop() {
-  const { floor, pool, shadow, onLanded } = roomDrop;
+  const { puff, onLanded } = roomDrop;
   roomDrop = null;
 
   camera.matrixWorldAutoUpdate = true;
   camera.updateMatrixWorld();
-  floor.matrix.identity();
-  floor.matrixWorldNeedsUpdate = true;
+  roomFloor.group.matrix.identity();
+  roomFloor.group.matrixWorldNeedsUpdate = true;
+  roomFloor.shadow.material.opacity = NIGHT_PALETTE.floorShadow;
+  roomFloor.shadow.scale.setScalar(1);
+
+  // The dust has faded by now. Its texture stays: the room's own dust uses it.
+  puff.removeFromParent();
+  puff.geometry.dispose();
+  puff.material.dispose();
 
   isFocusingObject = true;
   lastFocusTime = performance.now();
   focusAnimStartTime = performance.now();
   beginCameraTransition();
-
-  const fadeStart = performance.now();
-  const poolFrom = pool.material.opacity;
-  const shadowFrom = shadow.material.opacity;
-  (function fadeFloor() {
-    const left = 1 - (performance.now() - fadeStart) / (DROP_FLOOR_FADE * 1000);
-    if (left > 0) {
-      pool.material.opacity = poolFrom * left;
-      shadow.material.opacity = shadowFrom * left;
-      requestAnimationFrame(fadeFloor);
-      return;
-    }
-    scene.remove(floor);
-    floor.children.forEach((o) => {
-      // The puff borrows dustTex, which the room's own dust still uses.
-      if (o.material.map !== dustTex) o.material.map.dispose();
-      o.material.dispose();
-      o.geometry.dispose();
-    });
-  })();
 
   onLanded();
 }
@@ -3028,6 +3036,7 @@ function startSceneLoad() {
     if (window._loadBMOVideo) window._loadBMOVideo();
     if (tvScreenMesh) registerClickable(tvScreenMesh);
 
+    addRoomFloor(box);
     // Must come after the opening pose above: it borrows the camera, then
     // flies it to that pose once the room has landed.
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) prepareRoomDrop(box);
